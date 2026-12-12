@@ -289,14 +289,15 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
 <section class="slide">
   <div class="rh"><span>結果</span><span>AI 客服雙重注入防禦</span></div>
   <div class="abs h1" style="top:170px;left:120px;width:1600px;">換一批沒看過的資料，分數就掉了</div>
-  <div class="abs" style="top:340px;left:120px;width:620px;">
-    <div class="num" style="font-size:200px;color:var(--mute);">97.8%</div>
-    <div class="body" style="margin-top:20px;">同一批資料切出來的測試集</div>
+  <div class="abs label" style="top:296px;left:120px;">提示詞攻擊被攔下的比例</div>
+  <div class="abs" style="top:350px;left:120px;width:620px;">
+    <div class="num" style="font-size:200px;color:var(--mute);">96.9%</div>
+    <div class="body" style="margin-top:20px;">同一批資料切出來的測試集（225 句）</div>
   </div>
-  <div class="abs" style="top:430px;left:770px;font:300 90px var(--sans);color:var(--mute);">→</div>
-  <div class="abs" style="top:340px;left:940px;width:860px;">
+  <div class="abs" style="top:440px;left:770px;font:300 90px var(--sans);color:var(--mute);">→</div>
+  <div class="abs" style="top:350px;left:940px;width:860px;">
     <div class="num red" style="font-size:200px;">49.7%</div>
-    <div class="body" style="margin-top:20px;">訓練時拿掉 deepset，再拿 deepset 來測：<br>提示詞攻擊只攔下一半，正常句誤擋升到 11.9%</div>
+    <div class="body" style="margin-top:20px;">訓練時拿掉 deepset，再拿 deepset 的 167 句攻擊來測。<br>正常句被誤擋也從 2.0% 升到 11.9%。</div>
   </div>
   <div class="abs" style="top:790px;left:120px;width:1680px;border-top:1px solid var(--rule);padding-top:32px;display:grid;grid-template-columns:260px 1fr;column-gap:40px;align-items:baseline;">
     <div class="num" style="font-size:88px;">80.6%</div>
