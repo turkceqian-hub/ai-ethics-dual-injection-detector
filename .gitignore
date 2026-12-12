@@ -1,0 +1,20 @@
+# 環境與快取
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+
+# 第三方原始資料：不重新散布，請執行 src/download_data.py 下載
+data/raw/*
+!data/raw/SOURCES.md
+data/processed/*
+!data/processed/data_report.md
+data/edge_cases_backup_*.csv
+
+# 個人資料與課程文件（不公開）
+slides/members.js
+slides/期末簡報_報告用.pdf
+*.docx
+rule1.jpg
+rule2.jpg
+CLAUDE.md

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>專題流程圖</title>
+<meta name="claude:search" content="AI 網頁客服雙重注入攻擊偵測系統的專題流程圖。上半部是離線訓練流程，下半部是線上判斷流程：輸入經過前處理、個資遮罩、分類模型與風險分數，再分為放行、降權、攔截三種處置。下方附倫理檢查點對照表與實作順序。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical diagram for a 20-minute class presentation
+   IDEA an engineering process sheet: one route, stations, gates and a bypass
+   PICTURE full-width flowchart: offline training lane feeding the online decision lane
+   COLOUR white / deep ink, deep teal lead, green-amber-red only for the three outcomes
+   TYPE Noto Serif TC title + Noto Sans TC
+   LAYOUT title across top, diagram full width beneath, then ethics table and step route */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mute:light-dark(#566168,#9aa7ad);--line:light-dark(#7d878d,#7f8d93);--edge:light-dark(#c4cdd1,#33424a);--node:light-dark(#ffffff,#18222a);--teal:light-dark(#0b5d63,#5cc3c9);--lane1:light-dark(#edf5f5,#11222a);--lane2:light-dark(#f5f6f7,#141b20);--ok:light-dark(#1f7a4d,#5fd39a);--mid:light-dark(#8f5d00,#f0b84a);--bad:light-dark(#b42318,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,4.2vw,46px)/1.12 "Noto Serif TC",serif;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:24px;line-height:1.25;margin:0 0 14px}
+.lead{font-size:17px;max-width:62ch;margin:0;color:var(--mute)}
+.lead b{color:var(--ink)}
+.head{padding-bottom:8px}
+figure{margin:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll svg{display:block;width:100%;min-width:980px;height:auto}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.hint{display:none}
+@media(max-width:1000px){.hint{display:inline}}
+svg text{fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:0}
+.lane1{fill:var(--lane1)}
+.lane2{fill:var(--lane2)}
+.lt{font-size:15px;font-weight:700;fill:var(--teal)}
+.node rect{fill:var(--node);stroke:var(--edge);stroke-width:1.2}
+.nt{font-size:15px;font-weight:700}
+.ns{font-size:12.5px;fill:var(--mute)}
+.ok rect{stroke:var(--ok);stroke-width:2}
+.ok .nt{fill:var(--ok)}
+.mid rect{stroke:var(--mid);stroke-width:2}
+.mid .nt{fill:var(--mid)}
+.bad rect{stroke:var(--bad);stroke-width:2}
+.bad .nt{fill:var(--bad)}
+.key rect{stroke:var(--teal);stroke-width:2}
+.ar{fill:none;stroke:var(--line);stroke-width:1.6}
+.dash{stroke-dasharray:5 4}
+.tip{fill:var(--line)}
+.al{font-size:12px;fill:var(--mute);stroke:var(--bg);stroke-width:4px}
+.tag rect{fill:color-mix(in srgb,var(--teal) 14%,var(--node));stroke:none}
+.tag text{font-size:11.5px;font-weight:700;fill:var(--teal)}
+.dia{fill:var(--node);stroke:var(--teal);stroke-width:2}
+.byp{fill:color-mix(in srgb,var(--teal) 10%,var(--bg));stroke:var(--teal);stroke-width:1.6}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;padding:10px 12px;border-bottom:2px solid var(--ink)}
+td{padding:11px 12px;border-bottom:1px solid var(--edge);vertical-align:top}
+td:first-child{font-weight:700;color:var(--teal);white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.steps{list-style:none;margin:0;padding:0;border-left:2px solid var(--teal);margin-left:13px}
+.steps li{position:relative;padding:0 0 16px 26px}
+.steps li::before{content:attr(data-n);position:absolute;left:-14px;top:1px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:var(--bg);font-size:13px;font-weight:700;display:grid;place-items:center}
+.steps b{display:block;font-size:16px}
+.steps span{font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);font-weight:400;color:var(--mute)}}
+</style>
+</head>
+<body>
+<header class="band head"><div class="wrap">
+<h1>AI 客服雙重注入防禦：專題流程</h1>
+<p class="lead">模型先在<b>離線</b>訓練好，存成同一個 .pkl。上線後，每一句輸入都會先經過遮罩與分類，再依風險分數<b>放行、降權或攔截</b>。真人客服入口不經過分類器，任何時候都能使用。</p>
+</div></header>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+<figure>
+<div class="scroll"><svg id="flow" viewBox="0 0 1200 690" role="img" aria-label="流程圖：離線訓練產生模型檔，載入線上判斷流程；輸入經前處理、個資遮罩、分類模型與風險分數後分級為放行、降權、攔截，真人客服入口繞過分類器。"></svg></div>
+<figcaption>倫理標籤（青色小標）標示每個步驟對應的《人工智慧基本法》原則。分級門檻 0.40／0.75 為初始值，會依驗證集的誤擋率與召回率調整。<span class="hint">在手機上可以左右滑動查看。</span></figcaption>
+</figure>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap grid">
+<div>
+<h2>流程中的倫理檢查點</h2>
+<table class="stack">
+<thead><tr><th>原則</th><th>流程位置</th><th>做法</th><th>怎麼驗證</th></tr></thead>
+<tbody id="eth"></tbody>
+</table>
+</div>
+<div>
+<h2>實作順序</h2>
+<ol class="steps" id="steps"></ol>
+</div>
+</div>
+<div class="wrap"><p class="note">原則名稱取自《人工智慧基本法》（2026-01-14 公布施行）七大原則；原則與流程步驟的配對是本組自己的分析。</p></div>
+</section>
+
+<script>
+{
+const W=160,H=70,X=i=>30+i*194;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tag=(x,y,t)=>{const w=t.length*12+14;return `<g class="tag"><rect x="${x-w}" y="${y}" width="${w}" height="19" rx="9.5"/><text x="${x-w/2}" y="${y+13.5}" text-anchor="middle">${esc(t)}</text></g>`};
+const node=(x,y,t,lines,cls,tg,h)=>{h=h||H;return `<g class="node ${cls||''}"><rect x="${x}" y="${y}" width="${W}" height="${h}" rx="10"/><text class="nt" x="${x+12}" y="${y+24}">${esc(t)}</text>${lines.map((l,i)=>`<text class="ns" x="${x+12}" y="${y+44+i*17}">${esc(l)}</text>`).join('')}${tg?tag(x+W-8,y+9,tg):''}</g>`};
+const ar=(d,cls)=>`<path class="ar ${cls||''}" d="${d}" marker-end="url(#tip)"/>`;
+const lab=(x,y,t,a)=>`<text class="al" x="${x}" y="${y}" text-anchor="${a||'middle'}">${esc(t)}</text>`;
+
+const train=[["資料來源",["公開資料集 5 個","＋自建中文語料"]],["清洗與平衡",["去重・標籤檢查","來源佔比上限"],"","公平"],["PII 遮罩",["個資換成代號","如 piiphone"],"","隱私"],["訓練模型",["NB・LR・SVM・RF","80/20 分層切分"]],["校準與門檻",["機率校正","依誤擋率定門檻"]],["模型檔 .pkl",["前處理＋模型","包成同一個"],"key"]];
+const live=[["使用者輸入",["「我的訂單沒到」","或 ' OR 1=1 --"]],["前處理",["URL 解碼","大小寫・空白正規化"]],["PII 遮罩",["先遮個資","再送進模型"],"","隱私"],["分類模型",["三類機率","正常／SQLi／PI"],"key"],["風險分數",["= 1 − P(正常)","範圍 0～1"]]];
+
+let s=`<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="tip" d="M0 0L10 5L0 10z"/></marker></defs>`;
+s+=`<rect class="lane1" x="10" y="18" width="1180" height="236" rx="14"/><text class="lt" x="30" y="48">① 離線訓練（Google Colab）</text>`;
+s+=`<rect class="lane2" x="10" y="262" width="1180" height="418" rx="14"/><text class="lt" x="30" y="294">② 線上判斷（Streamlit Demo）</text>`;
+
+train.forEach((n,i)=>{s+=node(X(i),70,n[0],n[1],n[2],n[3]);if(i<5)s+=ar(`M${X(i)+W} 105H${X(i+1)-2}`)});
+s+=node(X(4),170,"邊界測試集",["約 150 筆・分組","不參與訓練"],"","公平");
+s+=ar(`M${X(4)+80} 170V142`)+lab(X(4)+90,161,"分組誤擋率","start");
+s+=ar(`M${X(5)+80} 140V275H${X(3)+80}V318`)+lab(X(4)+80,268,"載入同一個 .pkl");
+
+live.forEach((n,i)=>{s+=node(X(i),320,n[0],n[1],n[2],n[3]);s+=ar(`M${X(i)+W} 355H${i<4?X(i+1)-2:1018}`)});
+s+=`<polygon class="dia" points="1080,310 1140,355 1080,400 1020,355"/><text class="nt" x="1080" y="360" text-anchor="middle">分級</text>`+tag(1102,288,"問責");
+
+s+=`<path class="ar" d="M1080 400V440"/>`;
+s+=ar(`M1080 440H${X(3)+80}V463`)+ar(`M${X(4)+80} 440V463`)+ar(`M1080 440V463`);
+s+=lab(X(3)+86,457,"< 0.40","start")+lab(X(4)+86,457,"0.40–0.75","start")+lab(1086,457,"> 0.75","start");
+s+=node(X(3),465,"放行",["分數 < 0.40","交給 AI 客服回覆"],"ok",0,80);
+s+=node(X(4),465,"降權",["限制資料庫／工具權限","提供轉接真人"],"mid",0,80);
+s+=node(X(5),465,"攔截",["只擋這一則，不封號","說明原因、引導修改"],"bad",0,80);
+
+s+=ar(`M${X(2)+52} 390V422H${X(1)+80}V463`)+lab(X(1)+130,416,"遮罩後寫入");
+s+=node(X(1),465,"安全日誌",["只存遮罩後文字","設定保存期限"],"","隱私",80);
+s+=ar(`M${X(3)+80} 440H${X(2)+102}V463`)+lab(X(2)+140,434,"結果與特徵");
+s+=node(X(2),465,"監控儀表板",["類別・風險條","觸發特徵（XAI）"],"","可解釋",80);
+
+s+=`<rect class="byp" x="560" y="590" width="610" height="52" rx="10"/><text class="nt" x="580" y="621">真人客服與緊急入口（如信用卡掛失）永遠可用</text>`+tag(1160,606,"人類自主");
+s+=ar(`M${X(0)+80} 390V616H558`)+lab(330,609,"不經過分類器");
+s+=ar(`M${X(4)+80} 545V588`,"dash")+ar(`M1080 545V588`,"dash")+lab(X(4)+90,571,"轉真人","start")+lab(1090,571,"轉真人","start");
+
+document.getElementById('flow').innerHTML=s;
+
+const eth=[["公平與不歧視","清洗與平衡、邊界測試集","限制各資料來源佔比、加入困難負樣本、分語言評估","邊界測試集各組誤擋率的差距"],["隱私保護與資料治理","PII 遮罩、安全日誌","訓練前與寫入日誌前都先遮罩；日誌設保存期限","遮罩前後類別翻轉率 < 1%"],["問責","分級","三段式處置；中風險轉真人；攔截只擋單則，不封帳號","各段樣本比例、校準曲線"],["透明與可解釋","監控儀表板","後台顯示觸發特徵；對使用者只說明「觸發安全檢查」","抽查特徵是否合理"],["人類自主","真人客服入口","緊急求助不經過分類器","任何分數下入口都看得到"]];
+document.getElementById('eth').innerHTML=eth.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const steps=[["清理標籤雜訊","驗收：測試集抽查 100 筆，估計錯誤率"],["檢查捷徑學習","驗收：只用長度、符號比例訓練，準確率須 < 80%"],["PII 遮罩＋包成 Pipeline","驗收：遮罩前後類別翻轉率 < 1%"],["訓練並分語言評估","驗收：中文組、英文組分別回報召回率與誤擋率"],["機率校正與門檻設定","驗收：校準曲線、Brier 分數、中間區比例"],["Demo＋倫理壓力測試","驗收：邊界測試集分組誤擋率"],["整理成 20 分鐘簡報","誤擋實例 → 對應原則 → 問責與改善"]];
+document.getElementById('steps').innerHTML=steps.map((r,i)=>`<li data-n="${i+1}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('');
+}
+</script>
+</body>
+</html>

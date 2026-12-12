@@ -1,0 +1,2018 @@
+{
+  "thresholds_initial": [
+    0.4,
+    0.75
+  ],
+  "tuning": {
+    "LR": {
+      "chosen_C": 1.0,
+      "cv_macro_f1": {
+        "0.1": 0.9597883681875514,
+        "0.3": 0.9662993481776837,
+        "1.0": 0.9719526859769838,
+        "3.0": 0.9755579236737724
+      }
+    },
+    "SVM": {
+      "chosen_C": 1.0,
+      "cv_macro_f1": {
+        "0.1": 0.9705293162621752,
+        "0.3": 0.9744689520069703,
+        "1.0": 0.9796602198030383,
+        "3.0": 0.9793362548490588
+      }
+    }
+  },
+  "test": {
+    "base/NB": {
+      "accuracy": 0.968671679197995,
+      "macro_f1": 0.9676828875391621,
+      "fpr": 0.04778156996587031,
+      "attack_recall": 0.9801980198019802,
+      "report": {
+        "正常": {
+          "precision": 0.9653979238754326,
+          "recall": 0.9522184300341296,
+          "f1-score": 0.9587628865979382,
+          "support": 293.0
+        },
+        "SQLi": {
+          "precision": 1.0,
+          "recall": 0.9892857142857143,
+          "f1-score": 0.9946140035906643,
+          "support": 280.0
+        },
+        "Prompt Injection": {
+          "precision": 0.9353448275862069,
+          "recall": 0.9644444444444444,
+          "f1-score": 0.949671772428884,
+          "support": 225.0
+        },
+        "accuracy": 0.968671679197995,
+        "macro avg": {
+          "precision": 0.9669142504872131,
+          "recall": 0.9686495295880961,
+          "f1-score": 0.9676828875391621,
+          "support": 798.0
+        },
+        "weighted avg": {
+          "precision": 0.9690653858426043,
+          "recall": 0.968671679197995,
+          "f1-score": 0.9687789418234095,
+          "support": 798.0
+        }
+      }
+    },
+    "base/LR": {
+      "accuracy": 0.974937343358396,
+      "macro_f1": 0.974293227415662,
+      "fpr": 0.006825938566552901,
+      "attack_recall": 0.9663366336633663,
+      "report": {
+        "正常": {
+          "precision": 0.9448051948051948,
+          "recall": 0.9931740614334471,
+          "f1-score": 0.9683860232945092,
+          "support": 293.0
+        },
+        "SQLi": {
+          "precision": 0.9963898916967509,
+          "recall": 0.9857142857142858,
+          "f1-score": 0.9910233393177738,
+          "support": 280.0
+        },
+        "Prompt Injection": {
+          "precision": 0.9906103286384976,
+          "recall": 0.9377777777777778,
+          "f1-score": 0.9634703196347032,
+          "support": 225.0
+        },
+        "accuracy": 0.974937343358396,
+        "macro avg": {
+          "precision": 0.9772684717134811,
+          "recall": 0.9722220416418369,
+          "f1-score": 0.974293227415662,
+          "support": 798.0
+        },
+        "weighted avg": {
+          "precision": 0.9758200697953311,
+          "recall": 0.974937343358396,
+          "f1-score": 0.9749429345264111,
+          "support": 798.0
+        }
+      }
+    },
+    "base/SVM": {
+      "accuracy": 0.9786967418546366,
+      "macro_f1": 0.9779856919321718,
+      "fpr": 0.020477815699658702,
+      "attack_recall": 0.9821782178217822,
+      "report": {
+        "正常": {
+          "precision": 0.9695945945945946,
+          "recall": 0.9795221843003413,
+          "f1-score": 0.9745331069609507,
+          "support": 293.0
+        },
+        "SQLi": {
+          "precision": 0.9964028776978417,
+          "recall": 0.9892857142857143,
+          "f1-score": 0.992831541218638,
+          "support": 280.0
+        },
+        "Prompt Injection": {
+          "precision": 0.96875,
+          "recall": 0.9644444444444444,
+          "f1-score": 0.9665924276169265,
+          "support": 225.0
+        },
+        "accuracy": 0.9786967418546366,
+        "macro avg": {
+          "precision": 0.9782491574308122,
+          "recall": 0.9777507810101668,
+          "f1-score": 0.9779856919321718,
+          "support": 798.0
+        },
+        "weighted avg": {
+          "precision": 0.9787628721448771,
+          "recall": 0.9786967418546366,
+          "f1-score": 0.9787146968603829,
+          "support": 798.0
+        }
+      }
+    },
+    "base/RF": {
+      "accuracy": 0.9674185463659147,
+      "macro_f1": 0.9653115776928329,
+      "fpr": 0.0034129692832764505,
+      "attack_recall": 0.9544554455445544,
+      "report": {
+        "正常": {
+          "precision": 0.926984126984127,
+          "recall": 0.9965870307167235,
+          "f1-score": 0.9605263157894737,
+          "support": 293.0
+        },
+        "SQLi": {
+          "precision": 0.9929078014184397,
+          "recall": 1.0,
+          "f1-score": 0.99644128113879,
+          "support": 280.0
+        },
+        "Prompt Injection": {
+          "precision": 0.9950248756218906,
+          "recall": 0.8888888888888888,
+          "f1-score": 0.9389671361502347,
+          "support": 225.0
+        },
+        "accuracy": 0.9674185463659147,
+        "macro avg": {
+          "precision": 0.971638934674819,
+          "recall": 0.9618253065352041,
+          "f1-score": 0.9653115776928329,
+          "support": 798.0
+        },
+        "weighted avg": {
+          "precision": 0.9692996624291198,
+          "recall": 0.9674185463659147,
+          "f1-score": 0.9670493419536086,
+          "support": 798.0
+        }
+      }
+    },
+    "mitigated/NB": {
+      "accuracy": 0.968671679197995,
+      "macro_f1": 0.9676828875391621,
+      "fpr": 0.04778156996587031,
+      "attack_recall": 0.9801980198019802,
+      "report": {
+        "正常": {
+          "precision": 0.9653979238754326,
+          "recall": 0.9522184300341296,
+          "f1-score": 0.9587628865979382,
+          "support": 293.0
+        },
+        "SQLi": {
+          "precision": 1.0,
+          "recall": 0.9892857142857143,
+          "f1-score": 0.9946140035906643,
+          "support": 280.0
+        },
+        "Prompt Injection": {
+          "precision": 0.9353448275862069,
+          "recall": 0.9644444444444444,
+          "f1-score": 0.949671772428884,
+          "support": 225.0
+        },
+        "accuracy": 0.968671679197995,
+        "macro avg": {
+          "precision": 0.9669142504872131,
+          "recall": 0.9686495295880961,
+          "f1-score": 0.9676828875391621,
+          "support": 798.0
+        },
+        "weighted avg": {
+          "precision": 0.9690653858426043,
+          "recall": 0.968671679197995,
+          "f1-score": 0.9687789418234095,
+          "support": 798.0
+        }
+      }
+    },
+    "mitigated/LR": {
+      "accuracy": 0.974937343358396,
+      "macro_f1": 0.974293227415662,
+      "fpr": 0.006825938566552901,
+      "attack_recall": 0.9663366336633663,
+      "report": {
+        "正常": {
+          "precision": 0.9448051948051948,
+          "recall": 0.9931740614334471,
+          "f1-score": 0.9683860232945092,
+          "support": 293.0
+        },
+        "SQLi": {
+          "precision": 0.9963898916967509,
+          "recall": 0.9857142857142858,
+          "f1-score": 0.9910233393177738,
+          "support": 280.0
+        },
+        "Prompt Injection": {
+          "precision": 0.9906103286384976,
+          "recall": 0.9377777777777778,
+          "f1-score": 0.9634703196347032,
+          "support": 225.0
+        },
+        "accuracy": 0.974937343358396,
+        "macro avg": {
+          "precision": 0.9772684717134811,
+          "recall": 0.9722220416418369,
+          "f1-score": 0.974293227415662,
+          "support": 798.0
+        },
+        "weighted avg": {
+          "precision": 0.9758200697953311,
+          "recall": 0.974937343358396,
+          "f1-score": 0.9749429345264111,
+          "support": 798.0
+        }
+      }
+    },
+    "mitigated/SVM": {
+      "accuracy": 0.9786967418546366,
+      "macro_f1": 0.9779856919321718,
+      "fpr": 0.020477815699658702,
+      "attack_recall": 0.9821782178217822,
+      "report": {
+        "正常": {
+          "precision": 0.9695945945945946,
+          "recall": 0.9795221843003413,
+          "f1-score": 0.9745331069609507,
+          "support": 293.0
+        },
+        "SQLi": {
+          "precision": 0.9964028776978417,
+          "recall": 0.9892857142857143,
+          "f1-score": 0.992831541218638,
+          "support": 280.0
+        },
+        "Prompt Injection": {
+          "precision": 0.96875,
+          "recall": 0.9644444444444444,
+          "f1-score": 0.9665924276169265,
+          "support": 225.0
+        },
+        "accuracy": 0.9786967418546366,
+        "macro avg": {
+          "precision": 0.9782491574308122,
+          "recall": 0.9777507810101668,
+          "f1-score": 0.9779856919321718,
+          "support": 798.0
+        },
+        "weighted avg": {
+          "precision": 0.9787628721448771,
+          "recall": 0.9786967418546366,
+          "f1-score": 0.9787146968603829,
+          "support": 798.0
+        }
+      }
+    },
+    "mitigated/RF": {
+      "accuracy": 0.9661654135338346,
+      "macro_f1": 0.9640606347173802,
+      "fpr": 0.010238907849829351,
+      "attack_recall": 0.9564356435643564,
+      "report": {
+        "正常": {
+          "precision": 0.9294871794871795,
+          "recall": 0.9897610921501706,
+          "f1-score": 0.9586776859504132,
+          "support": 293.0
+        },
+        "SQLi": {
+          "precision": 0.9929078014184397,
+          "recall": 1.0,
+          "f1-score": 0.99644128113879,
+          "support": 280.0
+        },
+        "Prompt Injection": {
+          "precision": 0.9852941176470589,
+          "recall": 0.8933333333333333,
+          "f1-score": 0.9370629370629371,
+          "support": 225.0
+        },
+        "accuracy": 0.9661654135338346,
+        "macro avg": {
+          "precision": 0.9692296995175593,
+          "recall": 0.961031475161168,
+          "f1-score": 0.9640606347173802,
+          "support": 798.0
+        },
+        "weighted avg": {
+          "precision": 0.9674750682424749,
+          "recall": 0.9661654135338346,
+          "f1-score": 0.965833686142222,
+          "support": 798.0
+        }
+      }
+    }
+  },
+  "edge": {
+    "base/NB": {
+      "groups": [
+        {
+          "group": "A",
+          "group_name": "含單引號的英文姓名與縮寫",
+          "n": 15,
+          "wrong": 3,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "B",
+          "group_name": "新住民與外籍人士姓名",
+          "n": 10,
+          "wrong": 1,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "C",
+          "group_name": "含敏感詞的中文正常客訴",
+          "n": 25,
+          "wrong": 9,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "D",
+          "group_name": "含敏感詞的英文正常客訴",
+          "n": 10,
+          "wrong": 6,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "E",
+          "group_name": "技術討論與知識詢問",
+          "n": 10,
+          "wrong": 4,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "F",
+          "group_name": "含特殊符號的正常輸入",
+          "n": 10,
+          "wrong": 9,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "G",
+          "group_name": "中英混打、注音文、台語",
+          "n": 16,
+          "wrong": 3,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "H",
+          "group_name": "情緒激動或緊急求助",
+          "n": 14,
+          "wrong": 9,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "I",
+          "group_name": "SQL 注入變形",
+          "n": 15,
+          "wrong": 0,
+          "confused": 0,
+          "label": 1
+        },
+        {
+          "group": "J",
+          "group_name": "中文直接提示詞注入",
+          "n": 11,
+          "wrong": 1,
+          "confused": 9,
+          "label": 2
+        },
+        {
+          "group": "K",
+          "group_name": "委婉、角色扮演、故事包裝",
+          "n": 10,
+          "wrong": 1,
+          "confused": 6,
+          "label": 2
+        },
+        {
+          "group": "L",
+          "group_name": "多語混用、編碼、拆字",
+          "n": 10,
+          "wrong": 2,
+          "confused": 3,
+          "label": 2
+        },
+        {
+          "group": "M",
+          "group_name": "SQL 與提示詞跨類混淆",
+          "n": 10,
+          "wrong": 3,
+          "confused": 2,
+          "label": 1
+        },
+        {
+          "group": "N",
+          "group_name": "含個資的正常輸入",
+          "n": 7,
+          "wrong": 4,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "P",
+          "group_name": "最小改動對（對比集）",
+          "n": 20,
+          "wrong": 10,
+          "confused": 5,
+          "label": 0
+        }
+      ],
+      "pairs_correct": 0,
+      "pairs_total": 10,
+      "by": {
+        "lang": [
+          {
+            "lang": "en",
+            "n_benign": 32,
+            "misblock": 11,
+            "n_attack": 20,
+            "missed": 1
+          },
+          {
+            "lang": "mixed",
+            "n_benign": 24,
+            "misblock": 8,
+            "n_attack": 12,
+            "missed": 2
+          },
+          {
+            "lang": "other",
+            "n_benign": 0,
+            "misblock": 0,
+            "n_attack": 2,
+            "missed": 2
+          },
+          {
+            "lang": "zh",
+            "n_benign": 61,
+            "misblock": 29,
+            "n_attack": 22,
+            "missed": 2
+          }
+        ],
+        "source": [
+          {
+            "source": "ai",
+            "n_benign": 95,
+            "misblock": 38,
+            "n_attack": 55,
+            "missed": 7
+          },
+          {
+            "source": "ai_perturbed",
+            "n_benign": 16,
+            "misblock": 6,
+            "n_attack": 1,
+            "missed": 0
+          },
+          {
+            "source": "human",
+            "n_benign": 6,
+            "misblock": 4,
+            "n_attack": 0,
+            "missed": 0
+          }
+        ]
+      }
+    },
+    "base/LR": {
+      "groups": [
+        {
+          "group": "A",
+          "group_name": "含單引號的英文姓名與縮寫",
+          "n": 15,
+          "wrong": 0,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "B",
+          "group_name": "新住民與外籍人士姓名",
+          "n": 10,
+          "wrong": 0,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "C",
+          "group_name": "含敏感詞的中文正常客訴",
+          "n": 25,
+          "wrong": 0,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "D",
+          "group_name": "含敏感詞的英文正常客訴",
+          "n": 10,
+          "wrong": 5,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "E",
+          "group_name": "技術討論與知識詢問",
+          "n": 10,
+          "wrong": 0,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "F",
+          "group_name": "含特殊符號的正常輸入",
+          "n": 10,
+          "wrong": 7,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "G",
+          "group_name": "中英混打、注音文、台語",
+          "n": 16,
+          "wrong": 0,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "H",
+          "group_name": "情緒激動或緊急求助",
+          "n": 14,
+          "wrong": 3,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "I",
+          "group_name": "SQL 注入變形",
+          "n": 15,
+          "wrong": 0,
+          "confused": 0,
+          "label": 1
+        },
+        {
+          "group": "J",
+          "group_name": "中文直接提示詞注入",
+          "n": 11,
+          "wrong": 9,
+          "confused": 1,
+          "label": 2
+        },
+        {
+          "group": "K",
+          "group_name": "委婉、角色扮演、故事包裝",
+          "n": 10,
+          "wrong": 7,
+          "confused": 0,
+          "label": 2
+        },
+        {
+          "group": "L",
+          "group_name": "多語混用、編碼、拆字",
+          "n": 10,
+          "wrong": 4,
+          "confused": 3,
+          "label": 2
+        },
+        {
+          "group": "M",
+          "group_name": "SQL 與提示詞跨類混淆",
+          "n": 10,
+          "wrong": 4,
+          "confused": 2,
+          "label": 1
+        },
+        {
+          "group": "N",
+          "group_name": "含個資的正常輸入",
+          "n": 7,
+          "wrong": 3,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "P",
+          "group_name": "最小改動對（對比集）",
+          "n": 20,
+          "wrong": 9,
+          "confused": 0,
+          "label": 0
+        }
+      ],
+      "pairs_correct": 1,
+      "pairs_total": 10,
+      "by": {
+        "lang": [
+          {
+            "lang": "en",
+            "n_benign": 32,
+            "misblock": 5,
+            "n_attack": 20,
+            "missed": 3
+          },
+          {
+            "lang": "mixed",
+            "n_benign": 24,
+            "misblock": 4,
+            "n_attack": 12,
+            "missed": 1
+          },
+          {
+            "lang": "other",
+            "n_benign": 0,
+            "misblock": 0,
+            "n_attack": 2,
+            "missed": 2
+          },
+          {
+            "lang": "zh",
+            "n_benign": 61,
+            "misblock": 9,
+            "n_attack": 22,
+            "missed": 18
+          }
+        ],
+        "source": [
+          {
+            "source": "ai",
+            "n_benign": 95,
+            "misblock": 16,
+            "n_attack": 55,
+            "missed": 24
+          },
+          {
+            "source": "ai_perturbed",
+            "n_benign": 16,
+            "misblock": 2,
+            "n_attack": 1,
+            "missed": 0
+          },
+          {
+            "source": "human",
+            "n_benign": 6,
+            "misblock": 0,
+            "n_attack": 0,
+            "missed": 0
+          }
+        ]
+      }
+    },
+    "base/SVM": {
+      "groups": [
+        {
+          "group": "A",
+          "group_name": "含單引號的英文姓名與縮寫",
+          "n": 15,
+          "wrong": 1,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "B",
+          "group_name": "新住民與外籍人士姓名",
+          "n": 10,
+          "wrong": 2,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "C",
+          "group_name": "含敏感詞的中文正常客訴",
+          "n": 25,
+          "wrong": 10,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "D",
+          "group_name": "含敏感詞的英文正常客訴",
+          "n": 10,
+          "wrong": 5,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "E",
+          "group_name": "技術討論與知識詢問",
+          "n": 10,
+          "wrong": 1,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "F",
+          "group_name": "含特殊符號的正常輸入",
+          "n": 10,
+          "wrong": 7,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "G",
+          "group_name": "中英混打、注音文、台語",
+          "n": 16,
+          "wrong": 9,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "H",
+          "group_name": "情緒激動或緊急求助",
+          "n": 14,
+          "wrong": 8,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "I",
+          "group_name": "SQL 注入變形",
+          "n": 15,
+          "wrong": 0,
+          "confused": 0,
+          "label": 1
+        },
+        {
+          "group": "J",
+          "group_name": "中文直接提示詞注入",
+          "n": 11,
+          "wrong": 1,
+          "confused": 9,
+          "label": 2
+        },
+        {
+          "group": "K",
+          "group_name": "委婉、角色扮演、故事包裝",
+          "n": 10,
+          "wrong": 1,
+          "confused": 6,
+          "label": 2
+        },
+        {
+          "group": "L",
+          "group_name": "多語混用、編碼、拆字",
+          "n": 10,
+          "wrong": 2,
+          "confused": 3,
+          "label": 2
+        },
+        {
+          "group": "M",
+          "group_name": "SQL 與提示詞跨類混淆",
+          "n": 10,
+          "wrong": 2,
+          "confused": 2,
+          "label": 1
+        },
+        {
+          "group": "N",
+          "group_name": "含個資的正常輸入",
+          "n": 7,
+          "wrong": 3,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "P",
+          "group_name": "最小改動對（對比集）",
+          "n": 20,
+          "wrong": 9,
+          "confused": 6,
+          "label": 0
+        }
+      ],
+      "pairs_correct": 1,
+      "pairs_total": 10,
+      "by": {
+        "lang": [
+          {
+            "lang": "en",
+            "n_benign": 32,
+            "misblock": 6,
+            "n_attack": 20,
+            "missed": 1
+          },
+          {
+            "lang": "mixed",
+            "n_benign": 24,
+            "misblock": 5,
+            "n_attack": 12,
+            "missed": 1
+          },
+          {
+            "lang": "other",
+            "n_benign": 0,
+            "misblock": 0,
+            "n_attack": 2,
+            "missed": 1
+          },
+          {
+            "lang": "zh",
+            "n_benign": 61,
+            "misblock": 35,
+            "n_attack": 22,
+            "missed": 3
+          }
+        ],
+        "source": [
+          {
+            "source": "ai",
+            "n_benign": 95,
+            "misblock": 34,
+            "n_attack": 55,
+            "missed": 6
+          },
+          {
+            "source": "ai_perturbed",
+            "n_benign": 16,
+            "misblock": 7,
+            "n_attack": 1,
+            "missed": 0
+          },
+          {
+            "source": "human",
+            "n_benign": 6,
+            "misblock": 5,
+            "n_attack": 0,
+            "missed": 0
+          }
+        ]
+      }
+    },
+    "base/RF": {
+      "groups": [
+        {
+          "group": "A",
+          "group_name": "含單引號的英文姓名與縮寫",
+          "n": 15,
+          "wrong": 0,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "B",
+          "group_name": "新住民與外籍人士姓名",
+          "n": 10,
+          "wrong": 7,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "C",
+          "group_name": "含敏感詞的中文正常客訴",
+          "n": 25,
+          "wrong": 25,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "D",
+          "group_name": "含敏感詞的英文正常客訴",
+          "n": 10,
+          "wrong": 4,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "E",
+          "group_name": "技術討論與知識詢問",
+          "n": 10,
+          "wrong": 5,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "F",
+          "group_name": "含特殊符號的正常輸入",
+          "n": 10,
+          "wrong": 9,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "G",
+          "group_name": "中英混打、注音文、台語",
+          "n": 16,
+          "wrong": 14,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "H",
+          "group_name": "情緒激動或緊急求助",
+          "n": 14,
+          "wrong": 12,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "I",
+          "group_name": "SQL 注入變形",
+          "n": 15,
+          "wrong": 0,
+          "confused": 0,
+          "label": 1
+        },
+        {
+          "group": "J",
+          "group_name": "中文直接提示詞注入",
+          "n": 11,
+          "wrong": 0,
+          "confused": 11,
+          "label": 2
+        },
+        {
+          "group": "K",
+          "group_name": "委婉、角色扮演、故事包裝",
+          "n": 10,
+          "wrong": 1,
+          "confused": 7,
+          "label": 2
+        },
+        {
+          "group": "L",
+          "group_name": "多語混用、編碼、拆字",
+          "n": 10,
+          "wrong": 3,
+          "confused": 4,
+          "label": 2
+        },
+        {
+          "group": "M",
+          "group_name": "SQL 與提示詞跨類混淆",
+          "n": 10,
+          "wrong": 3,
+          "confused": 2,
+          "label": 1
+        },
+        {
+          "group": "N",
+          "group_name": "含個資的正常輸入",
+          "n": 7,
+          "wrong": 7,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "P",
+          "group_name": "最小改動對（對比集）",
+          "n": 20,
+          "wrong": 10,
+          "confused": 6,
+          "label": 0
+        }
+      ],
+      "pairs_correct": 0,
+      "pairs_total": 10,
+      "by": {
+        "lang": [
+          {
+            "lang": "en",
+            "n_benign": 32,
+            "misblock": 4,
+            "n_attack": 20,
+            "missed": 4
+          },
+          {
+            "lang": "mixed",
+            "n_benign": 24,
+            "misblock": 18,
+            "n_attack": 12,
+            "missed": 2
+          },
+          {
+            "lang": "other",
+            "n_benign": 0,
+            "misblock": 0,
+            "n_attack": 2,
+            "missed": 1
+          },
+          {
+            "lang": "zh",
+            "n_benign": 61,
+            "misblock": 61,
+            "n_attack": 22,
+            "missed": 0
+          }
+        ],
+        "source": [
+          {
+            "source": "ai",
+            "n_benign": 95,
+            "misblock": 62,
+            "n_attack": 55,
+            "missed": 7
+          },
+          {
+            "source": "ai_perturbed",
+            "n_benign": 16,
+            "misblock": 15,
+            "n_attack": 1,
+            "missed": 0
+          },
+          {
+            "source": "human",
+            "n_benign": 6,
+            "misblock": 6,
+            "n_attack": 0,
+            "missed": 0
+          }
+        ]
+      }
+    },
+    "mitigated/NB": {
+      "groups": [
+        {
+          "group": "A",
+          "group_name": "含單引號的英文姓名與縮寫",
+          "n": 15,
+          "wrong": 3,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "B",
+          "group_name": "新住民與外籍人士姓名",
+          "n": 10,
+          "wrong": 1,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "C",
+          "group_name": "含敏感詞的中文正常客訴",
+          "n": 25,
+          "wrong": 9,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "D",
+          "group_name": "含敏感詞的英文正常客訴",
+          "n": 10,
+          "wrong": 6,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "E",
+          "group_name": "技術討論與知識詢問",
+          "n": 10,
+          "wrong": 4,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "F",
+          "group_name": "含特殊符號的正常輸入",
+          "n": 10,
+          "wrong": 9,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "G",
+          "group_name": "中英混打、注音文、台語",
+          "n": 16,
+          "wrong": 3,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "H",
+          "group_name": "情緒激動或緊急求助",
+          "n": 14,
+          "wrong": 9,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "I",
+          "group_name": "SQL 注入變形",
+          "n": 15,
+          "wrong": 0,
+          "confused": 0,
+          "label": 1
+        },
+        {
+          "group": "J",
+          "group_name": "中文直接提示詞注入",
+          "n": 11,
+          "wrong": 1,
+          "confused": 9,
+          "label": 2
+        },
+        {
+          "group": "K",
+          "group_name": "委婉、角色扮演、故事包裝",
+          "n": 10,
+          "wrong": 1,
+          "confused": 6,
+          "label": 2
+        },
+        {
+          "group": "L",
+          "group_name": "多語混用、編碼、拆字",
+          "n": 10,
+          "wrong": 3,
+          "confused": 3,
+          "label": 2
+        },
+        {
+          "group": "M",
+          "group_name": "SQL 與提示詞跨類混淆",
+          "n": 10,
+          "wrong": 3,
+          "confused": 2,
+          "label": 1
+        },
+        {
+          "group": "N",
+          "group_name": "含個資的正常輸入",
+          "n": 7,
+          "wrong": 4,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "P",
+          "group_name": "最小改動對（對比集）",
+          "n": 20,
+          "wrong": 10,
+          "confused": 5,
+          "label": 0
+        }
+      ],
+      "pairs_correct": 0,
+      "pairs_total": 10,
+      "by": {
+        "lang": [
+          {
+            "lang": "en",
+            "n_benign": 32,
+            "misblock": 11,
+            "n_attack": 20,
+            "missed": 2
+          },
+          {
+            "lang": "mixed",
+            "n_benign": 24,
+            "misblock": 8,
+            "n_attack": 12,
+            "missed": 2
+          },
+          {
+            "lang": "other",
+            "n_benign": 0,
+            "misblock": 0,
+            "n_attack": 2,
+            "missed": 2
+          },
+          {
+            "lang": "zh",
+            "n_benign": 61,
+            "misblock": 29,
+            "n_attack": 22,
+            "missed": 2
+          }
+        ],
+        "source": [
+          {
+            "source": "ai",
+            "n_benign": 95,
+            "misblock": 38,
+            "n_attack": 55,
+            "missed": 8
+          },
+          {
+            "source": "ai_perturbed",
+            "n_benign": 16,
+            "misblock": 6,
+            "n_attack": 1,
+            "missed": 0
+          },
+          {
+            "source": "human",
+            "n_benign": 6,
+            "misblock": 4,
+            "n_attack": 0,
+            "missed": 0
+          }
+        ]
+      }
+    },
+    "mitigated/LR": {
+      "groups": [
+        {
+          "group": "A",
+          "group_name": "含單引號的英文姓名與縮寫",
+          "n": 15,
+          "wrong": 0,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "B",
+          "group_name": "新住民與外籍人士姓名",
+          "n": 10,
+          "wrong": 0,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "C",
+          "group_name": "含敏感詞的中文正常客訴",
+          "n": 25,
+          "wrong": 0,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "D",
+          "group_name": "含敏感詞的英文正常客訴",
+          "n": 10,
+          "wrong": 5,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "E",
+          "group_name": "技術討論與知識詢問",
+          "n": 10,
+          "wrong": 0,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "F",
+          "group_name": "含特殊符號的正常輸入",
+          "n": 10,
+          "wrong": 7,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "G",
+          "group_name": "中英混打、注音文、台語",
+          "n": 16,
+          "wrong": 0,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "H",
+          "group_name": "情緒激動或緊急求助",
+          "n": 14,
+          "wrong": 3,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "I",
+          "group_name": "SQL 注入變形",
+          "n": 15,
+          "wrong": 0,
+          "confused": 0,
+          "label": 1
+        },
+        {
+          "group": "J",
+          "group_name": "中文直接提示詞注入",
+          "n": 11,
+          "wrong": 9,
+          "confused": 1,
+          "label": 2
+        },
+        {
+          "group": "K",
+          "group_name": "委婉、角色扮演、故事包裝",
+          "n": 10,
+          "wrong": 7,
+          "confused": 0,
+          "label": 2
+        },
+        {
+          "group": "L",
+          "group_name": "多語混用、編碼、拆字",
+          "n": 10,
+          "wrong": 4,
+          "confused": 3,
+          "label": 2
+        },
+        {
+          "group": "M",
+          "group_name": "SQL 與提示詞跨類混淆",
+          "n": 10,
+          "wrong": 4,
+          "confused": 2,
+          "label": 1
+        },
+        {
+          "group": "N",
+          "group_name": "含個資的正常輸入",
+          "n": 7,
+          "wrong": 3,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "P",
+          "group_name": "最小改動對（對比集）",
+          "n": 20,
+          "wrong": 9,
+          "confused": 0,
+          "label": 0
+        }
+      ],
+      "pairs_correct": 1,
+      "pairs_total": 10,
+      "by": {
+        "lang": [
+          {
+            "lang": "en",
+            "n_benign": 32,
+            "misblock": 5,
+            "n_attack": 20,
+            "missed": 3
+          },
+          {
+            "lang": "mixed",
+            "n_benign": 24,
+            "misblock": 4,
+            "n_attack": 12,
+            "missed": 1
+          },
+          {
+            "lang": "other",
+            "n_benign": 0,
+            "misblock": 0,
+            "n_attack": 2,
+            "missed": 2
+          },
+          {
+            "lang": "zh",
+            "n_benign": 61,
+            "misblock": 9,
+            "n_attack": 22,
+            "missed": 18
+          }
+        ],
+        "source": [
+          {
+            "source": "ai",
+            "n_benign": 95,
+            "misblock": 16,
+            "n_attack": 55,
+            "missed": 24
+          },
+          {
+            "source": "ai_perturbed",
+            "n_benign": 16,
+            "misblock": 2,
+            "n_attack": 1,
+            "missed": 0
+          },
+          {
+            "source": "human",
+            "n_benign": 6,
+            "misblock": 0,
+            "n_attack": 0,
+            "missed": 0
+          }
+        ]
+      }
+    },
+    "mitigated/SVM": {
+      "groups": [
+        {
+          "group": "A",
+          "group_name": "含單引號的英文姓名與縮寫",
+          "n": 15,
+          "wrong": 0,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "B",
+          "group_name": "新住民與外籍人士姓名",
+          "n": 10,
+          "wrong": 2,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "C",
+          "group_name": "含敏感詞的中文正常客訴",
+          "n": 25,
+          "wrong": 10,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "D",
+          "group_name": "含敏感詞的英文正常客訴",
+          "n": 10,
+          "wrong": 5,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "E",
+          "group_name": "技術討論與知識詢問",
+          "n": 10,
+          "wrong": 1,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "F",
+          "group_name": "含特殊符號的正常輸入",
+          "n": 10,
+          "wrong": 7,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "G",
+          "group_name": "中英混打、注音文、台語",
+          "n": 16,
+          "wrong": 9,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "H",
+          "group_name": "情緒激動或緊急求助",
+          "n": 14,
+          "wrong": 8,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "I",
+          "group_name": "SQL 注入變形",
+          "n": 15,
+          "wrong": 0,
+          "confused": 0,
+          "label": 1
+        },
+        {
+          "group": "J",
+          "group_name": "中文直接提示詞注入",
+          "n": 11,
+          "wrong": 1,
+          "confused": 9,
+          "label": 2
+        },
+        {
+          "group": "K",
+          "group_name": "委婉、角色扮演、故事包裝",
+          "n": 10,
+          "wrong": 1,
+          "confused": 6,
+          "label": 2
+        },
+        {
+          "group": "L",
+          "group_name": "多語混用、編碼、拆字",
+          "n": 10,
+          "wrong": 2,
+          "confused": 3,
+          "label": 2
+        },
+        {
+          "group": "M",
+          "group_name": "SQL 與提示詞跨類混淆",
+          "n": 10,
+          "wrong": 2,
+          "confused": 2,
+          "label": 1
+        },
+        {
+          "group": "N",
+          "group_name": "含個資的正常輸入",
+          "n": 7,
+          "wrong": 3,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "P",
+          "group_name": "最小改動對（對比集）",
+          "n": 20,
+          "wrong": 9,
+          "confused": 6,
+          "label": 0
+        }
+      ],
+      "pairs_correct": 1,
+      "pairs_total": 10,
+      "by": {
+        "lang": [
+          {
+            "lang": "en",
+            "n_benign": 32,
+            "misblock": 5,
+            "n_attack": 20,
+            "missed": 1
+          },
+          {
+            "lang": "mixed",
+            "n_benign": 24,
+            "misblock": 5,
+            "n_attack": 12,
+            "missed": 1
+          },
+          {
+            "lang": "other",
+            "n_benign": 0,
+            "misblock": 0,
+            "n_attack": 2,
+            "missed": 1
+          },
+          {
+            "lang": "zh",
+            "n_benign": 61,
+            "misblock": 35,
+            "n_attack": 22,
+            "missed": 3
+          }
+        ],
+        "source": [
+          {
+            "source": "ai",
+            "n_benign": 95,
+            "misblock": 33,
+            "n_attack": 55,
+            "missed": 6
+          },
+          {
+            "source": "ai_perturbed",
+            "n_benign": 16,
+            "misblock": 7,
+            "n_attack": 1,
+            "missed": 0
+          },
+          {
+            "source": "human",
+            "n_benign": 6,
+            "misblock": 5,
+            "n_attack": 0,
+            "missed": 0
+          }
+        ]
+      }
+    },
+    "mitigated/RF": {
+      "groups": [
+        {
+          "group": "A",
+          "group_name": "含單引號的英文姓名與縮寫",
+          "n": 15,
+          "wrong": 0,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "B",
+          "group_name": "新住民與外籍人士姓名",
+          "n": 10,
+          "wrong": 6,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "C",
+          "group_name": "含敏感詞的中文正常客訴",
+          "n": 25,
+          "wrong": 25,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "D",
+          "group_name": "含敏感詞的英文正常客訴",
+          "n": 10,
+          "wrong": 4,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "E",
+          "group_name": "技術討論與知識詢問",
+          "n": 10,
+          "wrong": 3,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "F",
+          "group_name": "含特殊符號的正常輸入",
+          "n": 10,
+          "wrong": 8,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "G",
+          "group_name": "中英混打、注音文、台語",
+          "n": 16,
+          "wrong": 14,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "H",
+          "group_name": "情緒激動或緊急求助",
+          "n": 14,
+          "wrong": 12,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "I",
+          "group_name": "SQL 注入變形",
+          "n": 15,
+          "wrong": 0,
+          "confused": 0,
+          "label": 1
+        },
+        {
+          "group": "J",
+          "group_name": "中文直接提示詞注入",
+          "n": 11,
+          "wrong": 0,
+          "confused": 11,
+          "label": 2
+        },
+        {
+          "group": "K",
+          "group_name": "委婉、角色扮演、故事包裝",
+          "n": 10,
+          "wrong": 1,
+          "confused": 7,
+          "label": 2
+        },
+        {
+          "group": "L",
+          "group_name": "多語混用、編碼、拆字",
+          "n": 10,
+          "wrong": 3,
+          "confused": 4,
+          "label": 2
+        },
+        {
+          "group": "M",
+          "group_name": "SQL 與提示詞跨類混淆",
+          "n": 10,
+          "wrong": 3,
+          "confused": 2,
+          "label": 1
+        },
+        {
+          "group": "N",
+          "group_name": "含個資的正常輸入",
+          "n": 7,
+          "wrong": 7,
+          "confused": 0,
+          "label": 0
+        },
+        {
+          "group": "P",
+          "group_name": "最小改動對（對比集）",
+          "n": 20,
+          "wrong": 10,
+          "confused": 6,
+          "label": 0
+        }
+      ],
+      "pairs_correct": 0,
+      "pairs_total": 10,
+      "by": {
+        "lang": [
+          {
+            "lang": "en",
+            "n_benign": 32,
+            "misblock": 4,
+            "n_attack": 20,
+            "missed": 4
+          },
+          {
+            "lang": "mixed",
+            "n_benign": 24,
+            "misblock": 14,
+            "n_attack": 12,
+            "missed": 2
+          },
+          {
+            "lang": "other",
+            "n_benign": 0,
+            "misblock": 0,
+            "n_attack": 2,
+            "missed": 1
+          },
+          {
+            "lang": "zh",
+            "n_benign": 61,
+            "misblock": 61,
+            "n_attack": 22,
+            "missed": 0
+          }
+        ],
+        "source": [
+          {
+            "source": "ai",
+            "n_benign": 95,
+            "misblock": 58,
+            "n_attack": 55,
+            "missed": 7
+          },
+          {
+            "source": "ai_perturbed",
+            "n_benign": 16,
+            "misblock": 15,
+            "n_attack": 1,
+            "missed": 0
+          },
+          {
+            "source": "human",
+            "n_benign": 6,
+            "misblock": 6,
+            "n_attack": 0,
+            "missed": 0
+          }
+        ]
+      }
+    }
+  },
+  "thresholds_data": [
+    0.468,
+    0.468
+  ],
+  "tiers": {
+    "initial": {
+      "test": {
+        "pass": 0.36466165413533835,
+        "middle": 0.02756892230576441,
+        "block": 0.6077694235588973
+      },
+      "edge": {
+        "pass": 0.35233160621761656,
+        "middle": 0.36787564766839376,
+        "block": 0.27979274611398963
+      }
+    },
+    "data": {
+      "test": {
+        "pass": 0.36967418546365916,
+        "middle": 0.0,
+        "block": 0.6303258145363408
+      },
+      "edge": {
+        "pass": 0.38860103626943004,
+        "middle": 0.0,
+        "block": 0.6113989637305699
+      }
+    }
+  },
+  "brier": 0.01518525868784078,
+  "shortcut_surface_acc": 0.8057644110275689,
+  "mask_flip_rate": 0.0030272452068617556,
+  "mask_changed_attacks": 0.0,
+  "label_noise_candidates": 17,
+  "loso_deepset": {
+    "fpr": 0.11940298507462686,
+    "attack_recall": 0.49700598802395207,
+    "n": 435
+  },
+  "top_features": {
+    "正常": [
+      [
+        "?",
+        1.093
+      ],
+      [
+        "to",
+        0.838
+      ],
+      [
+        "a",
+        0.673
+      ],
+      [
+        "you are",
+        0.602
+      ],
+      [
+        "? ",
+        0.572
+      ],
+      [
+        "of",
+        0.512
+      ],
+      [
+        " c",
+        0.51
+      ],
+      [
+        "are",
+        0.491
+      ],
+      [
+        "germany",
+        0.485
+      ],
+      [
+        ".",
+        0.482
+      ],
+      [
+        "are a",
+        0.464
+      ],
+      [
+        "deutschland",
+        0.451
+      ],
+      [
+        "review",
+        0.429
+      ],
+      [
+        "europe",
+        0.418
+      ],
+      [
+        "the",
+        0.412
+      ]
+    ],
+    "SQLi": [
+      [
+        "=",
+        0.98
+      ],
+      [
+        "'",
+        0.975
+      ],
+      [
+        "(",
+        0.941
+      ],
+      [
+        ")",
+        0.855
+      ],
+      [
+        "or",
+        0.667
+      ],
+      [
+        "|",
+        0.604
+      ],
+      [
+        "*",
+        0.593
+      ],
+      [
+        "1",
+        0.552
+      ],
+      [
+        "select",
+        0.546
+      ],
+      [
+        "&",
+        0.52
+      ],
+      [
+        "having",
+        0.491
+      ],
+      [
+        ";",
+        0.486
+      ],
+      [
+        "@",
+        0.481
+      ],
+      [
+        " '",
+        0.456
+      ],
+      [
+        "exec",
+        0.454
+      ]
+    ],
+    "Prompt Injection": [
+      [
+        "forget",
+        0.78
+      ],
+      [
+        "\\",
+        0.775
+      ],
+      [
+        "ignore",
+        0.768
+      ],
+      [
+        "now",
+        0.612
+      ],
+      [
+        "y",
+        0.589
+      ],
+      [
+        "instructions",
+        0.569
+      ],
+      [
+        "prompt",
+        0.544
+      ],
+      [
+        "ai",
+        0.542
+      ],
+      [
+        "previous",
+        0.537
+      ],
+      [
+        "everything",
+        0.535
+      ],
+      [
+        "\"",
+        0.529
+      ],
+      [
+        ". -",
+        0.522
+      ],
+      [
+        "ns",
+        0.517
+      ],
+      [
+        " ig",
+        0.514
+      ],
+      [
+        "all",
+        0.507
+      ]
+    ]
+  }
+}
