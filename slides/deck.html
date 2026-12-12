@@ -127,7 +127,8 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
 <section class="slide">
   <div class="rh"><span>系統怎麼運作</span><span>AI 客服雙重注入防禦</span></div>
   <div class="abs h1" style="top:170px;left:120px;width:1600px;">一則求助訊息，在系統裡經歷了什麼</div>
-  <div class="abs" style="top:310px;left:120px;width:1080px;border-top:2px solid var(--ink);">
+  <div class="abs" style="top:262px;left:120px;font:400 25px var(--sans);color:var(--grey);">情境：銀行網頁的 AI 客服，客人發現信用卡被盜刷，請客服立刻停卡</div>
+  <div class="abs" style="top:330px;left:120px;width:1080px;border-top:2px solid var(--ink);">
     <div class="step"><div class="sn">1</div><div class="sl">客人輸入</div><div><div style="font:500 34px/1.4 var(--sans);color:var(--ink);">我的信用卡被盜刷了！請立刻幫我停卡！！</div></div></div>
     <div class="step"><div class="sn">2</div><div class="sl">前處理</div><div><div style="font:400 30px/1.4 var(--sans);color:var(--ink2);">我的信用卡被盜刷了<b class="red">!</b>請立刻幫我停卡<b class="red">!!</b></div><div class="cap">全形驚嘆號轉成半形，其餘不變</div></div></div>
     <div class="step"><div class="sn">3</div><div class="sl">個資遮罩</div><div><div style="font:400 28px/1.4 var(--sans);color:var(--ink2);">沒有電話、卡號等個資，文字不變</div></div></div>
@@ -138,7 +139,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     </div></div>
     <div class="step"><div class="sn">5</div><div class="sl">處置</div><div><div style="font:400 30px/1.4 var(--sans);color:var(--ink);">風險分數 1 − 0.096 ＝ <b class="red">0.904</b>，超過 0.75 → <b>攔截</b></div></div></div>
   </div>
-  <div class="abs" style="top:318px;left:1320px;width:480px;">
+  <div class="abs" style="top:338px;left:1320px;width:480px;">
     <div class="label">模型在這句話裡認得的片段</div>
     <div class="mono red" style="font-size:96px;line-height:1.1;margin:26px 0 30px;letter-spacing:.08em;">! !!</div>
     <div class="body" style="color:var(--ink);">十六個中文字，模型一個也不認得：它的詞彙表裡沒有任何中文。把分數推高的，只有驚嘆號。</div>
