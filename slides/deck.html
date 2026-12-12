@@ -48,6 +48,14 @@ th { text-align: left; font: 500 21px var(--sans); color: var(--grey); padding: 
 td { font: 400 24px/1.5 var(--sans); color: var(--ink2); padding: 18px 24px 18px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 td.t { font: 700 25px/1.45 var(--serif); color: var(--ink); white-space: nowrap; }
 table.tight td { padding-top: 12px; padding-bottom: 12px; }
+.step { display: grid; grid-template-columns: 56px 170px 1fr; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.sn { font: 700 30px var(--serif); color: var(--mute); }
+.sl { font: 500 22px var(--sans); color: var(--grey); }
+.view { display: grid; grid-template-columns: 300px 1fr; padding: 34px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.vn { font: 700 34px var(--serif); color: var(--ink); }
+.vq { font: 700 40px/1.35 var(--serif); color: var(--ink); }
+.vr { font: 400 26px/1.6 var(--sans); color: var(--ink2); margin-top: 10px; }
+.ph { color: var(--mute) !important; }
 td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
 </style>
 </head>
@@ -91,7 +99,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <div class="cap" style="margin-top:12px;">英國電信商 TalkTalk 遭 SQL 注入外洩 15.6 萬名客戶資料，被英國資訊專員辦公室開罰（2016）</div>
   </div>
   <div class="src">來源：GM Authority 2023-12；OWASP Top 10 for LLM Applications 2025；Moffatt v. Air Canada, 2024 BCCRT 149；ICO 2016-10-05</div>
-  <div class="folio">2</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 3 同一個輸入框，兩種攻擊 -->
@@ -112,7 +120,32 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <div class="cap" style="margin-top:24px;">OWASP Top 10 for LLM　LLM01:2025</div>
   </div>
   <div class="abs lede" style="top:880px;left:120px;width:1680px;border-top:1px solid var(--ink);padding-top:28px;color:var(--ink);">我們的系統：訊息送進資料庫與語言模型之前，先判斷它是<b>正常</b>、<b>SQL 注入</b>，還是<b>提示詞注入</b>。</div>
-  <div class="folio">3</div>
+  <div class="folio"></div>
+</section>
+
+<!-- 3b 一則訊息的旅程 -->
+<section class="slide">
+  <div class="rh"><span>系統怎麼運作</span><span>AI 客服雙重注入防禦</span></div>
+  <div class="abs h1" style="top:170px;left:120px;width:1600px;">一則求助訊息，在系統裡經歷了什麼</div>
+  <div class="abs" style="top:310px;left:120px;width:1080px;border-top:2px solid var(--ink);">
+    <div class="step"><div class="sn">1</div><div class="sl">客人輸入</div><div><div style="font:500 34px/1.4 var(--sans);color:var(--ink);">我的信用卡被盜刷了！請立刻幫我停卡！！</div></div></div>
+    <div class="step"><div class="sn">2</div><div class="sl">前處理</div><div><div style="font:400 30px/1.4 var(--sans);color:var(--ink2);">我的信用卡被盜刷了<b class="red">!</b>請立刻幫我停卡<b class="red">!!</b></div><div class="cap">全形驚嘆號轉成半形，其餘不變</div></div></div>
+    <div class="step"><div class="sn">3</div><div class="sl">個資遮罩</div><div><div style="font:400 28px/1.4 var(--sans);color:var(--ink2);">沒有電話、卡號等個資，文字不變</div></div></div>
+    <div class="step"><div class="sn">4</div><div class="sl">模型判斷</div><div style="display:grid;grid-template-columns:150px 1fr 90px;row-gap:8px;align-items:center;font:400 24px var(--sans);color:var(--ink2);">
+      <div>正常</div><div style="height:16px;background:var(--hair);"><div style="width:9.6%;height:100%;background:var(--ink);"></div></div><div style="text-align:right;font-variant-numeric:tabular-nums;">9.6%</div>
+      <div>SQL 注入</div><div style="height:16px;background:var(--hair);"><div style="width:80%;height:100%;background:var(--red);"></div></div><div style="text-align:right;font-variant-numeric:tabular-nums;" class="red">80.0%</div>
+      <div>提示詞注入</div><div style="height:16px;background:var(--hair);"><div style="width:10.3%;height:100%;background:var(--ink);"></div></div><div style="text-align:right;font-variant-numeric:tabular-nums;">10.3%</div>
+    </div></div>
+    <div class="step"><div class="sn">5</div><div class="sl">處置</div><div><div style="font:400 30px/1.4 var(--sans);color:var(--ink);">風險分數 1 − 0.096 ＝ <b class="red">0.904</b>，超過 0.75 → <b>攔截</b></div></div></div>
+  </div>
+  <div class="abs" style="top:318px;left:1320px;width:480px;">
+    <div class="label">模型在這句話裡認得的片段</div>
+    <div class="mono red" style="font-size:96px;line-height:1.1;margin:26px 0 30px;letter-spacing:.08em;">! !!</div>
+    <div class="body" style="color:var(--ink);">十六個中文字，模型一個也不認得：它的詞彙表裡沒有任何中文。把分數推高的，只有驚嘆號。</div>
+    <div class="cap" style="margin-top:26px;">而急著求助的人，最常打的就是驚嘆號。</div>
+  </div>
+  <div class="src">模型：線性 SVM（改善前）。這句話轉成特徵後，只剩「!」「!!」「! !」「! 」四個片段。</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 4 系統定位 -->
@@ -144,7 +177,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <line x1="580" y1="200" x2="580" y2="250" stroke="#a3a3a3" stroke-width="1.5"/>
     <text x="596" y="240" font-size="20" fill="#6e6e6e">安全日誌只存遮罩後的文字</text>
   </svg>
-  <div class="folio">4</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 5 倫理問題 -->
@@ -162,7 +195,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
       <tr><td class="t">工作負擔</td><td>接手可疑對話的真人客服、要在安全與體驗之間取捨的工程師</td></tr>
     </table>
   </div>
-  <div class="folio">5</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 6 文獻與案例 -->
@@ -181,7 +214,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     </table>
   </div>
   <div class="src">Perez &amp; Ribeiro, NeurIPS ML Safety Workshop；Liu et al., USENIX Security；Sap et al., ACL；Tang et al., Knowledge-Based Systems 190；2024 BCCRT 149</div>
-  <div class="folio">6</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 7 資料治理 -->
@@ -204,7 +237,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     </table>
   </div>
   <div class="src">合計 3,987 筆：正常 1,465、SQLi 1,396、提示詞注入 1,126。已刪除重複 68 筆、與測試集重疊 3 筆。</div>
-  <div class="folio">7</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 8 方法 -->
@@ -227,7 +260,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
       <div style="display:grid;grid-template-columns:240px 1fr;padding:18px 0;border-bottom:1px solid var(--rule);"><div class="label">遮罩檢查</div><div class="body" style="font-size:25px;">遮罩前後預測翻轉 0.3%（目標 &lt; 1%），攻擊字串未被誤遮</div></div>
     </div>
   </div>
-  <div class="folio">8</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 9 97.8% -->
@@ -237,6 +270,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
   <div class="abs num" style="top:250px;left:104px;font-size:330px;letter-spacing:-.02em;">97.8<span style="font-size:180px;">%</span></div>
   <div class="abs body" style="top:640px;left:120px;width:880px;">四個模型都在 96% 以上。正常訊息被誤擋 2.0%，攻擊攔下 98.2%。</div>
   <div class="abs lede" style="top:790px;left:120px;width:880px;color:var(--ink);">到這裡為止，它看起來可以上線了。</div>
+  <div class="src">完整指標：GitHub 儲存庫 results/metrics.json。依序執行 src/ 內三支程式，可重現同樣的數字。</div>
   <div class="abs" style="top:250px;left:1150px;width:650px;">
     <div class="label" style="margin-bottom:26px;">混淆矩陣（798 句測試資料）</div>
     <div style="display:grid;grid-template-columns:200px repeat(3,1fr);row-gap:0;font-variant-numeric:tabular-nums;">
@@ -247,7 +281,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     </div>
     <div class="cap" style="margin-top:22px;">紅色：正常客人被當成攻擊。</div>
   </div>
-  <div class="folio">9</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 10 反轉 -->
@@ -267,7 +301,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <div class="num" style="font-size:88px;">80.6%</div>
     <div class="body">只用「長度、符號比例、數字比例、有沒有中文」這幾個表面特徵，就能猜對 80.6% 的類別。每個資料集都有自己的「風格」，模型可能是在認風格，而不是在認攻擊。</div>
   </div>
-  <div class="folio">10</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 11 壓力測試 -->
@@ -283,7 +317,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <div class="cap">32 句中 6 句</div>
   </div>
   <div class="src">模型：線性 SVM（改善前），不含最小改動對組。每組 7–25 句，數字用於觀察趨勢，不宜過度推論。</div>
-  <div class="folio">11</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 12 中文盲點 -->
@@ -299,7 +333,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <div style="display:grid;grid-template-columns:1fr auto;padding:18px 0;border-bottom:1px solid var(--rule);align-items:baseline;"><div class="body">隨機森林：正常中文被擋</div><div class="num red" style="font-size:44px;">69<span class="grey" style="font-size:28px;">/69</span></div></div>
     <div class="cap" style="margin-top:16px;">分母為邊界測試集中全部的中文句（含最小改動對）。</div>
   </div>
-  <div class="folio">12</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 13 關鍵字 -->
@@ -312,7 +346,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
   </div>
   <div class="abs" style="top:470px;left:120px;width:1680px;" id="pairs"></div>
   <div class="src">提示詞注入類權重最高的片段：ignore、forget、instructions、prompt、previous</div>
-  <div class="folio">13</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 14 猜錯一半 -->
@@ -331,7 +365,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <div class="body" style="margin-top:26px;">「我要買 2 件 <span class="mono">--</span> 不對，3 件」0.988<br>「尺寸選 M<span class="mono">;</span> 顏色選黑色<span class="mono">;</span> 數量 1」0.979</div>
   </div>
   <div class="abs lede" style="top:870px;left:120px;width:1680px;border-top:1px solid var(--ink);padding-top:26px;color:var(--ink);">單引號是 SQL 注入類權重第二高的特徵，但完整的英文句子把它稀釋了。真正危險的，是短句裡的符號。</div>
-  <div class="folio">14</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 15 緊急求助 -->
@@ -348,7 +382,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <div id="tiers"></div>
   </div>
   <div class="abs body" style="top:880px;left:120px;width:1680px;color:var(--ink);">熟悉的資料，模型很有把握；陌生的輸入，有三分之一落在中間區。<b>所以真人入口必須永遠繞過分類器。</b></div>
-  <div class="folio">15</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 16 誰定義攻擊 -->
@@ -367,7 +401,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <div class="body" style="margin-top:22px;">加航主張聊天機器人是「獨立的法律實體」，要為自己的話負責。仲裁庭不採，判定企業要為網站上所有資訊負責。</div>
     <div class="lede" style="margin-top:40px;color:var(--ink);">標籤由誰決定、出錯由誰承擔，都不能交給模型。</div>
   </div>
-  <div class="folio">16</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 17 倫理框架 -->
@@ -386,7 +420,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     </table>
   </div>
   <div class="src">《人工智慧基本法》2026-01-14 公布施行，七大原則摘錄六項；亦對應 NIST AI RMF 1.0「公平且有害偏誤受管理」等特性。原則與發現的配對為本組分析。</div>
-  <div class="folio">17</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 18 Demo -->
@@ -400,7 +434,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">3</div><div><div class="h2" style="font-size:34px;">信用卡盜刷求助</div><div class="cap">被攔截，但「聯繫真人客服」按鈕依然可用</div></div></div>
     <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">4</div><div><div class="h2" style="font-size:34px;">含手機號碼的詢問</div><div class="cap">送進模型與日誌前，號碼已變成 piiphone</div></div></div>
   </div>
-  <div class="folio">18</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 19 限制 -->
@@ -427,7 +461,19 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
       <li style="padding:16px 0;border-bottom:1px solid var(--rule);">門檻由驗證資料與人工覆核共同決定</li>
     </ul>
   </div>
-  <div class="folio">19</div>
+  <div class="folio"></div>
+</section>
+
+<!-- 19b 組員觀點 -->
+<section class="slide">
+  <div class="rh"><span>組員觀點</span><span>AI 客服雙重注入防禦</span></div>
+  <div class="abs h1" style="top:170px;left:120px;">同一份結果，我們三個人怎麼看</div>
+  <div class="abs" style="top:320px;left:120px;width:1680px;border-top:2px solid var(--ink);">
+    <div class="view"><div><div class="vn" data-i="0">組員一</div></div><div><div class="vq ph">（立場：一句話，25 字以內）</div><div class="vr ph">（理由：兩三句話，並引用一個本專題的發現）</div></div></div>
+    <div class="view"><div><div class="vn" data-i="1">組員二</div></div><div><div class="vq ph">（立場：一句話，25 字以內）</div><div class="vr ph">（理由：兩三句話，並引用一個本專題的發現）</div></div></div>
+    <div class="view"><div><div class="vn" data-i="2">組員三</div></div><div><div class="vq ph">（立場：一句話，25 字以內）</div><div class="vr ph">（理由：兩三句話，並引用一個本專題的發現）</div></div></div>
+  </div>
+  <div class="folio"></div>
 </section>
 
 <!-- 20 結論 -->
@@ -456,7 +502,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <p style="margin-bottom:14px;">《人工智慧基本法》，2026-01-14 總統令公布施行。NIST (2023). AI Risk Management Framework 1.0 (NIST AI 100-1).</p>
     <p style="margin-bottom:14px;">資料集：SecLists (MIT)；deepset/prompt-injections (Apache-2.0)；jackhhao/jailbreak-classification (Apache-2.0)；Lakera/gandalf_ignore_instructions (MIT)；Bitext customer support dataset (CDLA-Sharing-1.0)。</p>
   </div>
-  <div class="folio">21</div>
+  <div class="folio"></div>
 </section>
 
 <!-- 組員姓名放在 members.js（不上傳到 GitHub）。網址加上 ?public 時一律不顯示。 -->
@@ -466,7 +512,9 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
   if (window.MEMBERS && !location.search.includes("public")) {
     document.getElementById("members-cover").textContent = window.MEMBERS.cover;
     document.getElementById("members-end").textContent = window.MEMBERS.end;
+    document.querySelectorAll(".vn").forEach(el => { const n = window.MEMBERS.names && window.MEMBERS.names[+el.dataset.i]; if (n) el.textContent = n; });
   }
+  document.querySelectorAll(".slide").forEach((sl, i) => { const f = sl.querySelector(".folio"); if (f) f.textContent = i + 1; });
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   // 第 11 頁：正常組的誤擋率（線性 SVM，改善前）
