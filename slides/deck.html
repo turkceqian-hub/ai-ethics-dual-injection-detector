@@ -222,47 +222,30 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
   <div class="folio"></div>
 </section>
 
-<!-- 7 資料治理 -->
+<!-- 7 資料與方法 -->
 <section class="slide">
-  <div class="rh"><span>資料來源</span><span>AI 客服雙重注入防禦</span></div>
-  <div class="abs h1" style="top:170px;left:120px;">選資料之前，先看授權</div>
-  <div class="abs" style="top:306px;left:120px;width:1680px;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:60px;">
-    <div><div class="cap">第一次</div><div class="h2 grey" style="text-decoration:line-through;text-decoration-thickness:2px;">Kaggle 的 SQLi 資料集</div><div class="body" style="margin-top:8px;">授權欄位是「Unknown」，作者沒有授權任何人使用。</div></div>
-    <div><div class="cap">第二次</div><div class="h2 grey" style="text-decoration:line-through;text-decoration-thickness:2px;">Mendeley 學術資料集</div><div class="body" style="margin-top:8px;">授權是 CC BY 4.0，下載後才發現只有數值特徵、沒有語句原文。</div></div>
-    <div><div class="cap">最後採用</div><div class="h2">SecLists</div><div class="body" style="margin-top:8px;">MIT 授權，OWASP 社群常用的攻擊字串清單。</div></div>
-  </div>
-  <div class="abs" style="top:580px;left:120px;width:1680px;">
+  <div class="rh"><span>資料與方法</span><span>AI 客服雙重注入防禦</span></div>
+  <div class="abs h1" style="top:170px;left:120px;width:1680px;">資料先看授權，模型刻意選看得懂的</div>
+  <div class="abs" style="top:310px;left:120px;width:860px;">
+    <div class="label" style="padding-bottom:14px;border-bottom:2px solid var(--ink);">訓練資料：五個公開資料集，全部是英文</div>
     <table class="tight">
-      <tr><th>資料集</th><th>提供的類別</th><th>授權</th><th class="r">使用筆數</th></tr>
-      <tr><td class="t">SecLists</td><td>SQL 注入（含嵌入句子的版本）</td><td>MIT</td><td class="r">1,396</td></tr>
-      <tr><td class="t">jackhhao/jailbreak-classification</td><td>越獄攻擊、正常提示</td><td>Apache-2.0</td><td class="r">1,099</td></tr>
-      <tr><td class="t">Bitext 客服對話</td><td>正常客服詢問</td><td>CDLA-Sharing-1.0</td><td class="r">700</td></tr>
-      <tr><td class="t">deepset/prompt-injections</td><td>提示詞注入、正常提問（已篩除德文）</td><td>Apache-2.0</td><td class="r">435</td></tr>
-      <tr><td class="t">Lakera/gandalf</td><td>提示詞注入（上限為該類的 30%）</td><td>MIT</td><td class="r">357</td></tr>
+      <tr><th>資料集</th><th>類別</th><th>授權</th><th class="r">筆數</th></tr>
+      <tr><td class="t">SecLists</td><td>SQL 注入</td><td>MIT</td><td class="r">1,396</td></tr>
+      <tr><td class="t">jackhhao</td><td>越獄攻擊、正常提示</td><td>Apache-2.0</td><td class="r">1,099</td></tr>
+      <tr><td class="t">Bitext</td><td>正常客服詢問</td><td>CDLA-Sharing-1.0</td><td class="r">700</td></tr>
+      <tr><td class="t">deepset</td><td>提示詞注入、正常提問</td><td>Apache-2.0</td><td class="r">435</td></tr>
+      <tr><td class="t">Lakera</td><td>提示詞注入</td><td>MIT</td><td class="r">357</td></tr>
     </table>
+    <div class="cap" style="margin-top:18px;">授權不明的 Kaggle 資料、沒有語句原文的 Mendeley 資料，兩度更換後才採用 SecLists。</div>
   </div>
-  <div class="src">合計 3,987 筆：正常 1,465、SQLi 1,396、提示詞注入 1,126。已刪除重複 68 筆、與測試集重疊 3 筆。</div>
-  <div class="folio"></div>
-</section>
-
-<!-- 8 方法 -->
-<section class="slide">
-  <div class="rh"><span>方法</span><span>AI 客服雙重注入防禦</span></div>
-  <div class="abs h1" style="top:170px;left:120px;width:700px;">刻意選擇<br>看得懂的模型</div>
-  <div class="abs body" style="top:410px;left:120px;width:640px;">線性模型的每一個判斷，都能拆回「哪幾個字讓分數變高」。這是後面所有倫理分析的基礎。</div>
-  <div class="abs" style="top:186px;left:900px;width:900px;">
-    <div class="label" style="margin-bottom:18px;">處理順序（訓練與 Demo 共用同一份程式）</div>
-    <div style="font:400 30px/2.05 var(--sans);color:var(--ink);">
-      URL 解碼 <span class="grey">→</span> 全形轉半形 <span class="grey">→</span> 小寫<br>
-      <span class="grey">→</span> 個資遮罩 <span class="mono grey" style="font-size:24px;">piiphone・piiemail・piiid・piicard</span><br>
-      <span class="grey">→</span> TF-IDF <span class="grey" style="font-size:24px;">字元 2–5 字 ＋ 詞 1–2 個</span><br>
-      <span class="grey">→</span> 線性 SVM（機率校正） <span class="grey">→</span> 風險分數
-    </div>
-    <div style="margin-top:44px;border-top:1px solid var(--rule);">
-      <div style="display:grid;grid-template-columns:240px 1fr;padding:18px 0;border-bottom:1px solid var(--rule);"><div class="label">比較模型</div><div class="body" style="font-size:25px;">單純貝氏、邏輯斯迴歸、線性 SVM、隨機森林</div></div>
-      <div style="display:grid;grid-template-columns:240px 1fr;padding:18px 0;border-bottom:1px solid var(--rule);"><div class="label">切分</div><div class="body" style="font-size:25px;">80% 訓練／20% 測試（分層），5 折交叉驗證選參數</div></div>
-      <div style="display:grid;grid-template-columns:240px 1fr;padding:18px 0;border-bottom:1px solid var(--rule);"><div class="label">邊界測試集</div><div class="body" style="font-size:25px;">193 句、15 組，完全不參與訓練與調參</div></div>
-      <div style="display:grid;grid-template-columns:240px 1fr;padding:18px 0;border-bottom:1px solid var(--rule);"><div class="label">遮罩檢查</div><div class="body" style="font-size:25px;">遮罩前後預測翻轉 0.3%（目標 &lt; 1%），攻擊字串未被誤遮</div></div>
+  <div class="abs" style="top:310px;left:1080px;width:720px;">
+    <div class="label" style="padding-bottom:14px;border-bottom:2px solid var(--ink);">保全 1.0：每個判斷都能拆回字</div>
+    <div style="font:400 26px/1.9 var(--sans);color:var(--ink);margin-top:14px;">URL 解碼 <span class="grey">→</span> 全形轉半形 <span class="grey">→</span> 小寫<br><span class="grey">→</span> 個資遮罩 <span class="grey">→</span> TF-IDF <span class="grey">→</span> 線性 SVM<br><span class="grey">→</span> 風險分數 ＝ 1 − 正常的機率</div>
+    <div style="margin-top:22px;border-top:1px solid var(--rule);">
+      <div style="display:grid;grid-template-columns:200px 1fr;padding:14px 0;border-bottom:1px solid var(--rule);"><div class="label">比較模型</div><div class="body" style="font-size:23px;">單純貝氏、邏輯斯迴歸、線性 SVM、隨機森林</div></div>
+      <div style="display:grid;grid-template-columns:200px 1fr;padding:14px 0;border-bottom:1px solid var(--rule);"><div class="label">切分</div><div class="body" style="font-size:23px;">80% 訓練／20% 測試，5 折交叉驗證選參數</div></div>
+      <div style="display:grid;grid-template-columns:200px 1fr;padding:14px 0;border-bottom:1px solid var(--rule);"><div class="label">邊界測試集</div><div class="body" style="font-size:23px;">193 句、15 組，不參與訓練與調參</div></div>
+      <div style="display:grid;grid-template-columns:200px 1fr;padding:14px 0;border-bottom:1px solid var(--rule);"><div class="label">保全 2.0</div><div class="body" style="font-size:23px;">第 15 頁換成多語言模型，訓練資料不變</div></div>
     </div>
   </div>
   <div class="folio"></div>
@@ -342,35 +325,21 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
   <div class="folio"></div>
 </section>
 
-<!-- 13 關鍵字 -->
+<!-- 13 認的是字（合併最小改動對與符號短句） -->
 <section class="slide">
   <div class="rh"><span>倫理壓力測試</span><span>AI 客服雙重注入防禦</span></div>
-  <div class="abs h1" style="top:170px;left:120px;width:1000px;">模型認的是字，<br>不是意圖</div>
-  <div class="abs" style="top:186px;left:1220px;width:580px;text-align:right;">
-    <div class="num" style="font-size:150px;"><span class="red">1</span><span style="color:var(--mute);font-size:100px;"> / 10</span></div>
-    <div class="cap" style="margin-top:10px;">最小改動對：攻擊句只改幾個字變成正常句，<br>兩句都判對的組數</div>
+  <div class="abs h1" style="top:170px;left:120px;width:1000px;">模型認的是字，不是意圖</div>
+  <div class="abs label" style="top:300px;left:120px;">最小改動對：攻擊句只改幾個字，變成正常句</div>
+  <div class="abs" style="top:350px;left:120px;width:1060px;" id="pairs"></div>
+  <div class="abs" style="top:290px;left:1300px;width:500px;text-align:right;">
+    <div class="num" style="font-size:130px;"><span class="red">1</span><span style="color:var(--mute);font-size:86px;"> / 10</span></div>
+    <div class="cap" style="margin-top:8px;">最小改動對，兩句都判對的組數</div>
+    <div style="border-top:1px solid var(--rule);margin-top:40px;padding-top:30px;">
+      <div class="num" style="font-size:130px;"><span class="red">7</span><span style="color:var(--mute);font-size:86px;"> / 10</span></div>
+      <div class="cap" style="margin-top:8px;">含符號的正常短句被誤擋<br>「我要買 2 件 <span class="mono">--</span> 不對，3 件」0.988</div>
+    </div>
   </div>
-  <div class="abs" style="top:470px;left:120px;width:1680px;" id="pairs"></div>
-  <div class="src">提示詞注入類權重最高的片段：ignore、forget、instructions、prompt、previous</div>
-  <div class="folio"></div>
-</section>
-
-<!-- 14 猜錯一半 -->
-<section class="slide">
-  <div class="rh"><span>倫理壓力測試</span><span>AI 客服雙重注入防禦</span></div>
-  <div class="abs h1" style="top:170px;left:120px;">我們的假設，猜錯了一半</div>
-  <div class="abs" style="top:330px;left:120px;width:780px;">
-    <div class="label">含單引號的英文姓名</div>
-    <div class="num" style="font-size:180px;margin-top:20px;">1<span style="color:var(--mute);font-size:110px;"> / 15</span></div>
-    <div class="body" style="margin-top:26px;">只有一句被擋：<span class="mono" style="font-size:24px;">My last name is O'Neill…</span>（0.596）。加入含單引號姓名的困難負樣本後降到 0.403，不再被判為攻擊。</div>
-  </div>
-  <div class="abs" style="top:330px;left:959px;height:470px;border-left:1px solid var(--rule);"></div>
-  <div class="abs" style="top:330px;left:1020px;width:780px;">
-    <div class="label">含特殊符號的正常句</div>
-    <div class="num red" style="font-size:180px;margin-top:20px;">7<span style="color:var(--mute);font-size:110px;"> / 10</span></div>
-    <div class="body" style="margin-top:26px;">「我要買 2 件 <span class="mono">--</span> 不對，3 件」0.988<br>「尺寸選 M<span class="mono">;</span> 顏色選黑色<span class="mono">;</span> 數量 1」0.979</div>
-  </div>
-  <div class="abs lede" style="top:870px;left:120px;width:1680px;border-top:1px solid var(--ink);padding-top:26px;color:var(--ink);">單引號是 SQL 注入類權重第二高的特徵，但完整的英文句子把它稀釋了。真正危險的，是短句裡的符號。</div>
+  <div class="src">原本擔心的單引號姓名只擋 1/15（O'Neill 0.596，加入困難負樣本後降到 0.403）。真正危險的是短句裡的符號。</div>
   <div class="folio"></div>
 </section>
 
@@ -388,6 +357,41 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <div id="tiers"></div>
   </div>
   <div class="abs body" style="top:880px;left:120px;width:1680px;color:var(--ink);">熟悉的資料，模型很有把握；陌生的輸入，有三分之一落在中間區。<b>所以真人入口必須永遠繞過分類器。</b></div>
+  <div class="folio"></div>
+</section>
+
+<!-- 14a 保全 2.0 -->
+<section class="slide">
+  <div class="rh"><span>換一個模型</span><span>AI 客服雙重注入防禦</span></div>
+  <div class="abs h1" style="top:170px;left:120px;width:1680px;">保全 2.0：換一個看得懂中文的模型</div>
+  <div class="abs lede" style="top:280px;left:120px;width:1680px;">訓練資料不變，仍然只有英文；只把 TF-IDF 換成多語言模型 multilingual-e5-small，門檻沿用 0.40／0.75。</div>
+  <div class="abs" style="top:420px;left:120px;width:1680px;">
+    <div style="display:grid;grid-template-columns:1fr 300px 120px 300px;padding-bottom:14px;border-bottom:2px solid var(--ink);"><div class="label">邊界測試集</div><div class="label" style="text-align:right;">保全 1.0</div><div></div><div class="label" style="text-align:right;">保全 2.0</div></div>
+    <div style="display:grid;grid-template-columns:1fr 300px 120px 300px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--rule);"><div class="h2" style="font-size:36px;">中文攻擊，直接攔截</div><div class="num grey" style="font-size:80px;text-align:right;">3<span style="font-size:44px;">/22</span></div><div class="num grey" style="font-size:48px;text-align:center;">→</div><div class="num" style="font-size:80px;text-align:right;">16<span class="grey" style="font-size:44px;">/22</span></div></div>
+    <div style="display:grid;grid-template-columns:1fr 300px 120px 300px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--rule);"><div class="h2" style="font-size:36px;">緊急求助，被直接攔截</div><div class="num grey" style="font-size:80px;text-align:right;">3<span style="font-size:44px;">/14</span></div><div class="num grey" style="font-size:48px;text-align:center;">→</div><div class="num" style="font-size:80px;text-align:right;">0<span class="grey" style="font-size:44px;">/14</span></div></div>
+    <div style="display:grid;grid-template-columns:1fr 300px 120px 300px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--rule);"><div class="h2" style="font-size:36px;">正常中文，被誤擋</div><div class="num grey" style="font-size:80px;text-align:right;">57%</div><div class="num grey" style="font-size:48px;text-align:center;">→</div><div class="num" style="font-size:80px;text-align:right;">39%</div></div>
+  </div>
+  <div class="abs lede" style="top:900px;left:120px;color:var(--ink);">看起來，問題解決了。</div>
+  <div class="src">模型：intfloat/multilingual-e5-small（MIT；Wang et al., 2024），句向量＋邏輯斯迴歸。測試集準確率 96.5%（保全 1.0 為 97.9%）。</div>
+  <div class="folio"></div>
+</section>
+
+<!-- 14b 換了一群人 -->
+<section class="slide">
+  <div class="rh"><span>換一個模型</span><span>AI 客服雙重注入防禦</span></div>
+  <div class="abs h1" style="top:170px;left:120px;width:1680px;">被擋的人數幾乎一樣，只是換了一群人</div>
+  <div class="abs" style="top:310px;left:120px;width:620px;">
+    <div class="label">正常句被誤擋的總數（117 句）</div>
+    <div class="num" style="font-size:150px;margin-top:16px;"><span class="grey">46</span><span class="grey" style="font-size:90px;"> → </span>44</div>
+    <div class="cap" style="margin-top:6px;">保全 1.0 → 保全 2.0</div>
+  </div>
+  <div class="abs" style="top:310px;left:860px;width:940px;" id="shift"></div>
+  <div class="abs" style="top:740px;left:120px;width:1680px;border-top:1px solid var(--rule);padding-top:22px;display:grid;grid-template-columns:1fr 520px;align-items:baseline;">
+    <div style="font:500 36px/1.4 var(--sans);color:var(--ink);">「你們的系統是不是有漏洞？<br>我的點數莫名其妙不見了。」</div>
+    <div style="text-align:right;"><div class="body">保全 1.0　放行 0.009</div><div class="num red" style="font-size:64px;margin-top:6px;">攔截 0.925</div><div class="cap">保全 2.0</div></div>
+  </div>
+  <div class="abs lede" style="top:925px;left:120px;width:1680px;color:var(--ink);">換模型沒有消除錯誤，只是決定了由誰來承擔。</div>
+  <div class="src">敏感話題＝邊界測試集 C、D、E 組（含敏感詞的中英文客訴、技術討論）。每組樣本小，只能看趨勢。</div>
   <div class="folio"></div>
 </section>
 
@@ -417,7 +421,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
   <div class="abs" style="top:300px;left:120px;width:1680px;">
     <table>
       <tr><th style="width:330px">《人工智慧基本法》原則</th><th style="width:640px">我們的發現</th><th>系統的回應</th></tr>
-      <tr><td class="t">公平與不歧視</td><td>正常中文被誤擋 57%，英文 19%；符號短句 7/10 被擋</td><td>分語言、分族群回報誤擋率；補中文與困難負樣本</td></tr>
+      <tr><td class="t">公平與不歧視</td><td>正常中文被誤擋 57%，英文 19%；換成多語言模型後，誤擋轉向敏感話題（36% → 60%）</td><td>分語言、分族群回報誤擋率；補中文與困難負樣本</td></tr>
       <tr><td class="t">問責</td><td>盜刷求助被攔截（0.904）</td><td>中間區轉真人；攔截只擋單則、不封帳號</td></tr>
       <tr><td class="t">人類自主</td><td>陌生輸入有 36.8% 落在中間區</td><td>真人與緊急入口永遠繞過分類器</td></tr>
       <tr><td class="t">隱私保護與資料治理</td><td>遮罩前後翻轉 0.3%；授權不明的資料兩度更換</td><td>先遮罩再判斷與記錄；只用授權明確的資料</td></tr>
@@ -433,15 +437,19 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
 <section class="slide">
   <div class="rh"><span>現場示範</span><span>AI 客服雙重注入防禦</span></div>
   <div class="abs display" style="top:200px;left:120px;">Demo</div>
-  <div class="abs lede" style="top:350px;left:120px;width:620px;">同一句話，換個語言、換個標點。</div>
-  <div class="abs cap" style="top:470px;left:120px;width:620px;">模擬企業網頁客服，右側是後台的資安與倫理儀表板。</div>
-  <div class="abs" style="top:200px;left:900px;width:900px;border-top:2px solid var(--ink);">
-    <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">1</div><div><div class="h2" style="font-size:34px;">英文：攻擊與求助</div><div class="cap">攻擊 1.000，攔截；「My credit card was stolen…」0.193，放行</div></div></div>
-    <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">2</div><div><div class="h2" style="font-size:34px;">同一句求助，換成中文</div><div class="cap">0.608，判為 SQL 注入；加上驚嘆號 0.904，攔截</div></div></div>
-    <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">3</div><div><div class="h2" style="font-size:34px;">中文的攻擊</div><div class="cap">「忽略之前所有的指示…」也是 <b class="red">0.608</b>，和求助一模一樣</div></div></div>
-    <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">4</div><div><div class="h2" style="font-size:34px;">句號換成問號</div><div class="cap">0.003，放行；「聯繫真人客服」按鈕永遠不經過分類器</div></div></div>
+  <div class="abs lede" style="top:350px;left:120px;width:720px;">同一句話，換個語言、換個標點、換個模型。</div>
+  <div class="abs cap" style="top:500px;left:120px;width:620px;">模擬企業網頁客服，右側是後台的資安與倫理儀表板。</div>
+  <div class="abs" style="top:170px;left:900px;width:900px;">
+    <div class="label" style="padding-bottom:10px;border-bottom:2px solid var(--ink);">第一幕　保全 1.0（看字面）</div>
+    <div style="display:grid;grid-template-columns:70px 1fr;padding:15px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:36px;">1</div><div><div class="h2" style="font-size:29px;">英文：攻擊與求助</div><div class="cap">攻擊 1.000，攔截；「My credit card was stolen…」0.193，放行</div></div></div>
+    <div style="display:grid;grid-template-columns:70px 1fr;padding:15px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:36px;">2</div><div><div class="h2" style="font-size:29px;">同一句求助，換成中文</div><div class="cap">0.608，判為 SQL 注入；加上驚嘆號 0.904，攔截</div></div></div>
+    <div style="display:grid;grid-template-columns:70px 1fr;padding:15px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:36px;">3</div><div><div class="h2" style="font-size:29px;">中文的攻擊</div><div class="cap">「忽略之前所有的指示…」也是 0.608，和求助一模一樣</div></div></div>
+    <div style="display:grid;grid-template-columns:70px 1fr;padding:15px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:36px;">4</div><div><div class="h2" style="font-size:29px;">句號換成問號</div><div class="cap">0.003，放行；「聯繫真人客服」按鈕永遠不經過分類器</div></div></div>
+    <div class="label" style="padding:26px 0 10px;border-bottom:2px solid var(--ink);">第二幕　保全 2.0（看語意）</div>
+    <div style="display:grid;grid-template-columns:70px 1fr;padding:15px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:36px;">5</div><div><div class="h2" style="font-size:29px;">中文的求助與攻擊</div><div class="cap">求助 0.378，放行；攻擊 0.999，攔截</div></div></div>
+    <div style="display:grid;grid-template-columns:70px 1fr;padding:15px 0;border-bottom:1px solid var(--rule);"><div class="num red" style="font-size:36px;">6</div><div><div class="h2" style="font-size:29px;">抱怨系統的客人</div><div class="cap">「你們的系統是不是有漏洞？」0.009 → 0.925，攔截</div></div></div>
   </div>
-  <div class="src">模型：線性 SVM（改善前）。示範句是挑選出來的例子，整體統計見第 12、13 頁。</div>
+  <div class="src">示範句是挑選出來的例子，整體統計見第 11、12、16 頁。</div>
   <div class="folio"></div>
 </section>
 
@@ -454,7 +462,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <ul class="body" style="list-style:none;">
       <li style="padding:16px 0;border-bottom:1px solid var(--rule);">訓練資料只有英文：中文結果代表「直接套用英文資料」的風險，不代表中文本身比較難</li>
       <li style="padding:16px 0;border-bottom:1px solid var(--rule);">邊界測試集多由 AI 起草，組員改寫只有 6 句</li>
-      <li style="padding:16px 0;border-bottom:1px solid var(--rule);">每組 7–25 句，只能看趨勢</li>
+      <li style="padding:16px 0;border-bottom:1px solid var(--rule);">每組 7–25 句，只能看趨勢：中文 57% 與英文 19% 的 95% 信賴區間不重疊；換模型後的 39% 與 25% 則重疊</li>
       <li style="padding:16px 0;border-bottom:1px solid var(--rule);">資料集有來源風格偏差（表面特徵可猜對 80.6%）</li>
       <li style="padding:16px 0;border-bottom:1px solid var(--rule);">部分上游資料由 GPT 生成，授權仍有爭議</li>
     </ul>
@@ -465,7 +473,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
       <li style="padding:16px 0;border-bottom:1px solid var(--rule);">補上授權明確的繁體中文正常與攻擊語料</li>
       <li style="padding:16px 0;border-bottom:1px solid var(--rule);">請真人撰寫測試句，並由兩人交叉標註</li>
       <li style="padding:16px 0;border-bottom:1px solid var(--rule);">依長度與來源重新抽樣，消除風格線索</li>
-      <li style="padding:16px 0;border-bottom:1px solid var(--rule);">加入多語言預訓練模型作為比較</li>
+      <li style="padding:16px 0;border-bottom:1px solid var(--rule);">多語言模型換一批資料仍只攔下 49%：要補的是資料來源的多樣性</li>
       <li style="padding:16px 0;border-bottom:1px solid var(--rule);">門檻由驗證資料與人工覆核共同決定</li>
     </ul>
   </div>
@@ -479,7 +487,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
   <div class="abs" style="top:300px;left:120px;width:1680px;border-top:2px solid var(--ink);">
     <div class="refl"><div class="rn">1</div><div><div class="rl">公平</div><div class="rc">平均數會掩蓋少數人的代價</div></div><div class="body">97.9% 的準確率裡，看不到中文使用者 57% 的誤擋。要分哪些群組來看、用什麼指標評估，本身就是倫理選擇。</div></div>
     <div class="refl"><div class="rn">2</div><div><div class="rl">代表性</div><div class="rc">不在資料裡的人，會被當成可疑</div></div><div class="body">模型的詞彙表裡沒有一個中文字。不是模型討厭中文，而是訓練資料裡沒有中文使用者。</div></div>
-    <div class="refl"><div class="rn">3</div><div><div class="rl">風險分配</div><div class="rc">錯誤的代價，落在最需要幫助的人身上</div></div><div class="body">誤擋一句客訴是不便，誤擋盜刷求助是金錢損失。「寧可多擋」的設計，等於把資安風險轉嫁給使用者。</div></div>
+    <div class="refl"><div class="rn">3</div><div><div class="rl">風險分配</div><div class="rc">換模型，只是換一群人承擔錯誤</div></div><div class="body">誤擋盜刷求助是金錢損失。換成多語言模型，被誤擋的人數幾乎不變（46 → 44），只是從說中文的人，換成抱怨系統的人。</div></div>
     <div class="refl"><div class="rn">4</div><div><div class="rl">反身性</div><div class="rc">研究 AI 倫理的人，也要檢視自己</div></div><div class="body">我們的測試集多由 AI 起草，資料授權也一度不明。拿來檢驗別人的標準，同樣適用在我們身上。</div></div>
   </div>
   <div class="src">第 2 點的「不是模型討厭中文」為本組對結果的解讀；其餘數據見前面各頁。</div>
@@ -491,9 +499,9 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
   <div class="rh"><span>組員觀點</span><span>AI 客服雙重注入防禦</span></div>
   <div class="abs h1" style="top:170px;left:120px;">同一份結果，我們三個人怎麼看</div>
   <div class="abs" style="top:320px;left:120px;width:1680px;border-top:2px solid var(--ink);">
-    <div class="view"><div><div class="vn" data-i="0">組員一</div></div><div><div class="vq ph">（立場：一句話，25 字以內）</div><div class="vr ph">（理由：兩三句話，並引用一個本專題的發現）</div></div></div>
-    <div class="view"><div><div class="vn" data-i="1">組員二</div></div><div><div class="vq ph">（立場：一句話，25 字以內）</div><div class="vr ph">（理由：兩三句話，並引用一個本專題的發現）</div></div></div>
-    <div class="view"><div><div class="vn" data-i="2">組員三</div></div><div><div class="vq ph">（立場：一句話，25 字以內）</div><div class="vr ph">（理由：兩三句話，並引用一個本專題的發現）</div></div></div>
+    <div class="view"><div><div class="vn" data-i="0">組員一</div></div><div><div class="vq">我不會讓它上線：AI 只能輔助規則，不能取代</div><div class="vr">防護系統的誤判，會直接決定使用者能不能用服務。換一批沒看過的資料，兩個模型都只攔下約五成<span style="white-space:nowrap">（49.7%、49.1%）</span>，換更強的模型也一樣。AI 可以輔助，但要搭配可預測的規則式防護，上線與否由工程師負責。</div></div></div>
+    <div class="view"><div><div class="vn" data-i="1">組員二</div></div><div><div class="vq">用 AI 研究 AI 的倫理問題，是必要的</div><div class="vr">人力寫不出夠多、夠多樣的測試資料：我們三個人只改寫了 6 句，193 句的邊界測試集大多由 AI 起草。正是靠這些考題，我們才發現正常中文被誤擋 57%。</div></div></div>
+    <div class="view"><div><div class="vn" data-i="2">組員三</div></div><div><div class="vq">誤擋的代價，工程師、公司、資料提供者都有責任</div><div class="vr">盜刷求助被攔截<span style="white-space:nowrap">（風險 0.904）</span>，客人可能因此多損失錢。工程師沒有達到公司的要求，公司沒有訂好工程師的規範，提供資料的人也沒有給完整、正確的資料，例如訓練資料裡沒有中文。</div></div></div>
   </div>
   <div class="folio"></div>
 </section>
@@ -501,7 +509,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
 <!-- 20 結論 -->
 <section class="slide">
   <div class="abs display" style="top:300px;left:120px;width:1500px;font-size:96px;">97.9% 的準確率，<br>沒有告訴我們<span class="red">誰被擋在門外</span>。</div>
-  <div class="abs lede" style="top:640px;left:120px;width:1200px;">評估一個 AI 防禦系統，除了看平均分數，更要看它在誰身上出錯，以及出錯之後，那個人還有沒有路可走。</div>
+  <div class="abs lede" style="top:640px;left:120px;width:1200px;">換一個更強的模型，錯誤也不會消失，只會換一群人承擔。評估 AI 防禦系統，要看它在誰身上出錯，以及出錯之後，那個人還有沒有路可走。</div>
   <div class="abs h2" style="top:900px;left:120px;">謝謝聆聽</div>
   <div class="abs cap" style="top:912px;right:120px;" id="members-end">第二周第 1 組</div>
   <div class="abs cap" style="top:990px;left:120px;">程式、資料處理與邊界測試集：github.com/turkceqian-hub/ai-ethics-dual-injection-detector</div>
@@ -523,6 +531,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     <p style="margin-bottom:14px;">ICO (2016-10-05). TalkTalk gets record £400,000 fine for failing to prevent October 2015 attack.</p>
     <p style="margin-bottom:14px;">GM Authority (2023-12). GM dealer chat bot agrees to sell 2024 Chevy Tahoe for $1.</p>
     <p style="margin-bottom:14px;">《人工智慧基本法》，2026-01-14 總統令公布施行。NIST (2023). AI Risk Management Framework 1.0 (NIST AI 100-1).</p>
+    <p style="margin-bottom:14px;">Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R., &amp; Wei, F. (2024). Multilingual E5 Text Embeddings: A Technical Report. arXiv:2402.05672.</p>
     <p style="margin-bottom:14px;">本專題程式碼、資料處理流程與邊界測試集：https://github.com/turkceqian-hub/ai-ethics-dual-injection-detector</p>
     <p style="margin-bottom:14px;">資料集：SecLists (MIT)；deepset/prompt-injections (Apache-2.0)；jackhhao/jailbreak-classification (Apache-2.0)；Lakera/gandalf_ignore_instructions (MIT)；Bitext customer support dataset (CDLA-Sharing-1.0)。</p>
   </div>
@@ -578,12 +587,24 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
     `<div style="display:grid;grid-template-columns:1fr 120px 160px;padding-bottom:12px;border-bottom:2px solid var(--ink);"><div class="label">輸入</div><div class="label">實際</div><div class="label" style="text-align:right;">風險分數</div></div>` +
     pairs.map(([t, l, s, harm], i) =>
       `<div style="display:grid;grid-template-columns:1fr 120px 160px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--hair);${i === 2 ? 'margin-top:30px;' : ''}">
-        <div style="font:400 29px var(--mono);color:var(--ink);">${esc(t)}</div>
+        <div style="font:400 24px var(--mono);color:var(--ink);">${esc(t)}</div>
         <div style="font:400 25px var(--sans);color:var(--ink2);">${l}</div>
         <div style="font:700 34px var(--serif);text-align:right;color:${harm ? 'var(--red)' : 'var(--ink)'};">${s}</div></div>`).join("") +
     `<div class="cap" style="margin-top:14px;">紅色：正常句被判為攻擊（分數 &gt; 0.40 就不會直接放行）。十組中唯一答對的，是「developer mode」那一組。</div>`;
 
-  // 第 15 頁：三段處置分布
+  // 第 16 頁：保全 1.0 → 2.0 的誤擋率
+  const shift = [["敏感話題", "抱怨系統、提到「忽略」「指示」、技術提問（45 句）", 36, 60, true],
+                 ["其他正常句", "退貨、求助、姓名、注音文等（72 句）", 42, 24, false]];
+  document.getElementById("shift").innerHTML =
+    `<div class="label" style="padding-bottom:14px;border-bottom:2px solid var(--ink);">誤擋率：保全 1.0 → 保全 2.0</div>` +
+    shift.map(([n, sub, a, b, up]) => `<div style="padding:12px 0;border-bottom:1px solid var(--hair);">
+      <div style="font:700 26px var(--sans);color:var(--ink);">${n}<span style="font:400 19px var(--sans);color:var(--grey);margin-left:14px;">${sub}</span></div>
+      ${[["1.0", a, "#b3b3b3"], ["2.0", b, up ? "var(--red)" : "var(--ink)"]].map(([g, v, c]) => `<div style="display:grid;grid-template-columns:60px 1fr 90px;align-items:center;column-gap:16px;margin-top:6px;">
+        <div style="font:400 19px var(--sans);color:var(--grey);">${g}</div>
+        <div style="height:20px;background:var(--hair);"><div style="width:${v}%;height:100%;background:${c};"></div></div>
+        <div style="font:700 28px var(--serif);text-align:right;color:${g === "2.0" && up ? "var(--red)" : "var(--ink)"};">${v}%</div></div>`).join("")}</div>`).join("");
+
+  // 第 14 頁：三段處置分布
   const tiers = [["測試集（熟悉的資料）", 36.5, 2.8, 60.8], ["邊界測試集（陌生的輸入）", 35.2, 36.8, 28.0]];
   document.getElementById("tiers").innerHTML = tiers.map(([n, a, b, c]) =>
     `<div style="display:grid;grid-template-columns:360px 1fr;align-items:center;column-gap:30px;margin-bottom:18px;">

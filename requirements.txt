@@ -6,3 +6,5 @@ pyarrow==26.0.1
 scikit-learn==1.10.0
 streamlit==1.68.0
 tabulate==0.10.0
+sentence-transformers==6.3.0
+torch==2.15.0  # 只需 CPU 版：pip install torch --index-url https://download.pytorch.org/whl/cpu
