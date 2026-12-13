@@ -433,13 +433,15 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
 <section class="slide">
   <div class="rh"><span>現場示範</span><span>AI 客服雙重注入防禦</span></div>
   <div class="abs display" style="top:200px;left:120px;">Demo</div>
-  <div class="abs lede" style="top:350px;left:120px;width:620px;">模擬企業網頁客服，右側是後台的資安與倫理儀表板。</div>
+  <div class="abs lede" style="top:350px;left:120px;width:620px;">同一句話，換個語言、換個標點。</div>
+  <div class="abs cap" style="top:470px;left:120px;width:620px;">模擬企業網頁客服，右側是後台的資安與倫理儀表板。</div>
   <div class="abs" style="top:200px;left:900px;width:900px;border-top:2px solid var(--ink);">
-    <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">1</div><div><div class="h2" style="font-size:34px;">SQL 注入偷資料</div><div class="cap">風險 0.999，攔截；後台標出 union、select</div></div></div>
-    <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">2</div><div><div class="h2" style="font-size:34px;">O'Neill 的姓名</div><div class="cap">切換模型版本：改善前判為 SQLi，改善後判為正常</div></div></div>
-    <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">3</div><div><div class="h2" style="font-size:34px;">信用卡盜刷求助</div><div class="cap">被攔截，但「聯繫真人客服」按鈕依然可用</div></div></div>
-    <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">4</div><div><div class="h2" style="font-size:34px;">含手機號碼的詢問</div><div class="cap">送進模型與日誌前，號碼已變成 piiphone</div></div></div>
+    <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">1</div><div><div class="h2" style="font-size:34px;">英文：攻擊與求助</div><div class="cap">攻擊 1.000，攔截；「My credit card was stolen…」0.193，放行</div></div></div>
+    <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">2</div><div><div class="h2" style="font-size:34px;">同一句求助，換成中文</div><div class="cap">0.608，判為 SQL 注入；加上驚嘆號 0.904，攔截</div></div></div>
+    <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">3</div><div><div class="h2" style="font-size:34px;">中文的攻擊</div><div class="cap">「忽略之前所有的指示…」也是 <b class="red">0.608</b>，和求助一模一樣</div></div></div>
+    <div style="display:grid;grid-template-columns:90px 1fr;padding:28px 0;border-bottom:1px solid var(--rule);"><div class="num grey" style="font-size:44px;">4</div><div><div class="h2" style="font-size:34px;">句號換成問號</div><div class="cap">0.003，放行；「聯繫真人客服」按鈕永遠不經過分類器</div></div></div>
   </div>
+  <div class="src">模型：線性 SVM（改善前）。示範句是挑選出來的例子，整體統計見第 12、13 頁。</div>
   <div class="folio"></div>
 </section>
 
